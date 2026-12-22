@@ -12,6 +12,8 @@ const COLS = [
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
 ];
 
+const WRAP = ['suppressor', 'load', 'host'];   // may take two lines
+
 let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };
 let colored = [];   // the three most-tested ammo types; the rest share "Other"
@@ -70,13 +72,13 @@ function renderTable() {
   for (const th of $('head').children) {
     const on = th.dataset.key === key;
     on ? th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
-    th.querySelector('span').textContent = on ? (dir > 0 ? ' ↑' : ' ↓') : '';
+    th.querySelector('span').textContent = on ? (dir > 0 ? '\u00a0↑' : '\u00a0↓') : '';
   }
   $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, , type]) => {
-    if (k === 'tester') return el('td', {}, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
+    if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
     if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
     if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
-    return el('td', {}, t[k] || '–');
+    return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
   }))));
   if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }

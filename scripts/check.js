@@ -6,12 +6,13 @@ const file = process.argv[2] ?? new URL('../data/tests.csv', import.meta.url);
 try {
   const { rows, errors } = loadTests(readFileSync(file, 'utf8'));
   const show = s => (s === null ? null : Number(s.toFixed(1)));
-  console.table(rows.map(r => ({
-    suppressor: r.suppressor, caliber: r.caliber, date: r.test_date,
+  const scored = rows.filter(r => r.ear_score !== null || r.muzzle_score !== null);
+  if (scored.length) console.table(scored.map(r => ({
+    suppressor: r.suppressor, ammo: r.ammo, date: r.test_date,
     ear: show(r.ear_score), muzzle: show(r.muzzle_score),
   })));
   for (const e of errors) console.error(e);
-  console.log(`${rows.length} valid, ${errors.length} with errors`);
+  console.log(`${rows.length} valid (${scored.length} with scores), ${errors.length} with errors`);
   if (errors.length) process.exitCode = 1;
 } catch (e) {
   console.error(e.message);

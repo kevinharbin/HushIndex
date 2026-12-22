@@ -11,18 +11,35 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | Column | What goes in it |
 |---|---|
 | `suppressor` | Make and model |
-| `caliber` | Ammo caliber, spelled the same way as existing rows |
+| `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB` |
+| `host` | The gun it was tested on, spelled the same way as existing rows |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
 | `tester` | Name of the tester |
 | `test_url` | Link to the test |
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 
-Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position wasn't tested, leave both of its values blank. Put a value in double quotes if it contains a comma. Host, ammo load and other conditions belong in the linked test.
+Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. Put a value in double quotes if it contains a comma. Bullet weight, load and other conditions belong in the linked test.
 
 Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
 
-Rows starting with `EXAMPLE` are made up. Delete them once there is real data.
+## Silencer Summit data
+
+The Silencer Summit rows come from the 2024, 2025 and 2026 SILENCER SUMMIT, published by Thunder Beast Arms (TBAC) on its [consolidated results page](https://thunderbeastarms.com/sound/consolidated/). TBAC allows anyone to use the numbers and recordings if they are credited this way. Bare muzzle tests are included for comparison.
+
+TBAC doesn't publish AHAAH results, so these rows have no scores yet. It does publish recordings of every shot, linked from each year's page, which could be run through AHAAH.
+
+`ammo` and `host` come from TBAC's `CART` code and the host list on its yearly pages:
+
+| TBAC code | `ammo` | `host` | Load |
+|---|---|---|---|
+| `.22LR-PS` | .22 LR | Sig P322 pistol | CCI Standard Velocity |
+| `5.56-16AR` | 5.56 NATO | Daniel Defense 16 in AR-15 | LC M193 55gr |
+| `.300BO-16AR-SUB` | .300 BLK SUB | Daniel Defense 16 in AR | Ammo Inc Stelth 220gr subsonic |
+| `.300BO-16BA` | .300 BLK SUB | 16 in bolt action | Ammo Inc Stelth 220gr subsonic |
+| `.300WM-BA` | .300 Win Mag | Savage 110 26 in bolt action | Federal 150gr Soft Point |
+| `.308-20BA` | .308 Win | AI-AX 20 in | M118LR |
+| `9mm-PS` | 9mm | Canik METE SFX pistol | Ammo Inc Stelth 165gr |
 
 ## Change the equation
 

@@ -6,7 +6,7 @@ const filters = $('filters');
 const fmt = s => (s === null ? '–' : s.toFixed(1));
 
 const COLS = [
-  ['suppressor', 'Suppressor'], ['caliber', 'Caliber'], ['test_date', 'Test date'], ['tester', 'Tester'],
+  ['suppressor', 'Suppressor'], ['ammo', 'Ammo'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
   ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
   ['ear_unwarned', 'Ear unwarned', 'ahu'], ['ear_warned', 'Ear warned', 'ahu'],
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
@@ -14,7 +14,7 @@ const COLS = [
 
 let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };
-let colored = [];   // the three most-tested calibers; the rest share "Other"
+let colored = [];   // the three most-tested ammo types; the rest share "Other"
 let axisMax = 100;
 let marks = [];
 
@@ -30,18 +30,21 @@ function svg(tag, attrs = {}, text) {
   return e;
 }
 
+const scored = t => t.ear_score !== null || t.muzzle_score !== null;
+
 function applyFilters() {
   const f = Object.fromEntries(new FormData(filters));
   const q = f.q.trim().toLowerCase();
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
   shown = tests.filter(t =>
-    (!q || `${t.suppressor} ${t.tester}`.toLowerCase().includes(q)) &&
-    (!f.caliber || t.caliber === f.caliber) &&
+    (!q || `${t.suppressor} ${t.host} ${t.tester}`.toLowerCase().includes(q)) &&
+    (!f.ammo || t.ammo === f.ammo) &&
+    (!f.host || t.host === f.host) &&
     (!f.tester || t.tester === f.tester) &&
     (!f.from || t.test_date >= f.from) &&
     (!f.to || t.test_date <= f.to) &&
     atLeast(t.ear_score, f.ear) && atLeast(t.muzzle_score, f.muzzle));
-  $('count').textContent = `${shown.length} of ${tests.length} tests`;
+  $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
   render();
 }
 
@@ -75,7 +78,7 @@ function renderTable() {
   if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }
 
-const slot = t => { const i = colored.indexOf(t.caliber); return i < 0 ? 3 : i; };
+const slot = t => { const i = colored.indexOf(t.ammo); return i < 0 ? 3 : i; };
 
 function mark(i, x, y) {   // shape as well as color, so color is never the only cue
   const d = [
@@ -91,7 +94,7 @@ function renderGraph() {
   const points = shown.filter(t => t.ear_score !== null && t.muzzle_score !== null);
   const missing = shown.length - points.length;
   $('unplotted').textContent = missing
-    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because ear or muzzle results are missing.` : '';
+    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because AHAAH results are missing for the ear, the muzzle or both.` : '';
 
   const names = [...colored];
   if (tests.some(t => slot(t) === 3)) names.push('Other');
@@ -119,14 +122,14 @@ function renderGraph() {
   s.append(
     svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Ear score (higher is better)'),
     svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'));
-  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, 'No tests to plot for these filters.'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have both scores yet.' : 'No tests match these filters.'));
 
   marks = points.map(t => {
     const p = { t, x: x(t.ear_score), y: y(t.muzzle_score) };
     p.node = mark(slot(t), p.x, p.y);
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');
-    p.node.setAttribute('aria-label', `${t.suppressor}, ${t.caliber}, ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`);
+    p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`);
     p.node.addEventListener('focus', () => showTip(p));
     p.node.addEventListener('blur', hideTip);
     s.append(p.node);
@@ -151,7 +154,7 @@ function showTip(p) {
   const items = same.slice(0, 5).map(({ t }) => el('div', {},
     el('strong', {}, t.suppressor),
     el('span', {}, `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`),
-    el('span', {}, `${t.caliber}, ${t.tester}, ${t.test_date}`)));
+    el('span', {}, `${t.ammo}, ${t.host}`), el('span', {}, `${t.tester}, ${t.test_date}`)));
   if (same.length > 5) items.push(el('div', {}, `and ${same.length - 5} more here`));
   const tip = $('tip');
   tip.replaceChildren(...items);
@@ -168,14 +171,16 @@ function hideTip() {
 
 function setup() {
   const count = {};
-  for (const t of tests) count[t.caliber] = (count[t.caliber] ?? 0) + 1;
+  for (const t of tests) count[t.ammo] = (count[t.ammo] ?? 0) + 1;
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
   colored = Object.keys(count).sort((a, b) => count[b] - count[a] || byName(a, b)).slice(0, 3);
   // Based on all tests, not the filtered ones, so filtering never moves a point.
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
-  axisMax = Math.min(100, Math.floor(best / 10) * 10 + 10);
+  axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
+  if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
+  $('unscored-note').hidden = tests.every(scored);
 
-  for (const key of ['caliber', 'tester']) {
+  for (const key of ['ammo', 'host', 'tester']) {
     const values = [...new Set(tests.map(t => t[key]))].sort(byName);
     filters.elements[key].append(...values.map(v => new Option(v, v)));
   }
@@ -189,7 +194,6 @@ function setup() {
     th.dataset.key = key;
     return th;
   }));
-  $('example-note').hidden = !tests.some(t => t.suppressor.startsWith('EXAMPLE'));
 
   filters.addEventListener('input', applyFilters);
   filters.addEventListener('reset', () => setTimeout(applyFilters));

@@ -14,12 +14,13 @@
   <p>Suppressor scores from AHAAH results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard.</p>
 </header>
 <main>
-  <p id="example-note" class="note" hidden><strong>Example data.</strong> Rows starting with “EXAMPLE” are made up to show how the page works.</p>
+  <p id="unscored-note" class="note" hidden>Tests without scores are waiting for AHAAH results. The source published sound recordings, but no AHAAH numbers.</p>
   <div id="errors" class="note" role="alert" hidden></div>
 
   <form id="filters" aria-label="Filters">
-    <label>Search <input type="search" name="q" placeholder="Suppressor or tester"></label>
-    <label>Caliber <select name="caliber"><option value="">All</option></select></label>
+    <label>Search <input type="search" name="q" placeholder="Suppressor, host or tester"></label>
+    <label>Ammo <select name="ammo"><option value="">All</option></select></label>
+    <label>Host <select name="host"><option value="">All</option></select></label>
     <label>Tester <select name="tester"><option value="">All</option></select></label>
     <label>Tested from <input type="date" name="from"></label>
     <label>Tested to <input type="date" name="to"></label>
@@ -43,7 +44,7 @@
     <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower is better.</p>
   </section>
   <section id="graph-view" aria-label="Graph" hidden>
-    <ul id="legend" aria-label="Caliber"></ul>
+    <ul id="legend" aria-label="Ammo"></ul>
     <div id="plot"><div id="tip" role="status" hidden></div></div>
     <p id="unplotted" class="hint"></p>
   </section>
@@ -54,7 +55,7 @@
     <pre id="equation"></pre>
   </details>
 </main>
-<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so check the linked test.</footer>
+<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so check the linked test.<br>Silencer Summit test data comes from the 2024, 2025 and 2026 Silencer Summits, hosted by <a href="https://thunderbeastarms.com/sound/consolidated/">Thunder Beast Arms</a>.</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

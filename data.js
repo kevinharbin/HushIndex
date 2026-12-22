@@ -1,7 +1,7 @@
 // Reads and checks data/tests.csv. Used by the page and by scripts/check.js.
 import { score } from './formula.js';
 
-export const COLUMNS = ['suppressor', 'caliber', 'test_date', 'tester', 'test_url',
+export const COLUMNS = ['suppressor', 'ammo', 'host', 'test_date', 'tester', 'test_url',
   'ear_unwarned', 'ear_warned', 'muzzle_unwarned', 'muzzle_warned'];
 
 export function parseCsv(text) {
@@ -54,7 +54,7 @@ export function loadTests(text) {
       continue;
     }
     const row = Object.fromEntries(COLUMNS.map((c, i) => [c, values[i]]));
-    for (const c of ['suppressor', 'caliber', 'tester']) if (!row[c]) problems.push(`${c} is empty`);
+    for (const c of ['suppressor', 'ammo', 'host', 'tester']) if (!row[c]) problems.push(`${c} is empty`);
     if (!validDate(row.test_date)) problems.push('test_date must be a real date written YYYY-MM-DD');
     if (!validUrl(row.test_url)) problems.push('test_url must be a full http(s) link');
 
@@ -71,7 +71,6 @@ export function loadTests(text) {
       row[`${position}_score`] = row[names[0]] === null || row[names[1]] === null
         ? null : score(row[names[0]], row[names[1]]);
     }
-    if (row.ear_unwarned === null && row.muzzle_unwarned === null) problems.push('no ear or muzzle results');
 
     const key = values.join('\u0000');
     if (seen.has(key)) problems.push(`exact duplicate of line ${seen.get(key)}`);

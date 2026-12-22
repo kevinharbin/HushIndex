@@ -1,4 +1,4 @@
-import { loadTests } from './data.js';
+import { loadTests, sourceOf } from './data.js';
 import { score } from './formula.js';
 
 const $ = id => document.getElementById(id);
@@ -89,6 +89,9 @@ function applyFilters() {
   const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
   $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
+  const sources = [...new Set(shown.filter(scored).map(t => sourceOf(t.tester) ?? t.tester))];
+  $('mixed').hidden = sources.length < 2;
+  $('mixed-names').textContent = sources.join(', ');
   render();
   saveView();
 }

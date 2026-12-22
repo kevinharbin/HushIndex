@@ -87,12 +87,15 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
 .multi input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--s1); }
 
 /* Phones: each test becomes a card, with the scores at the top right. */
+#mixed { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
 .phone { display: none; }
 @media (max-width: 720px) {
   body { padding: 16px 12px 32px; }
   header p { margin-bottom: 14px; }
   input, select, button { font-size: 16px; }   /* smaller text makes iPhones zoom in */
   .phone { display: block; }
+  .desktop { display: none; }
+  #mixed .phone { display: inline; }
   #filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   #filters > * { min-width: 0; }
   #filters input, #filters select { width: 100%; min-width: 0; }

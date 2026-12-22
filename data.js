@@ -4,6 +4,14 @@ import { score } from './formula.js';
 export const COLUMNS = ['suppressor', 'ammo', 'load', 'host', 'test_date', 'tester', 'test_url',
   'ear_unwarned', 'ear_warned', 'muzzle_unwarned', 'muzzle_warned'];
 
+// Every source and the tester names that belong to it. Tests from one source share a method, and the
+// page shows a note when the tests in view come from more than one.
+const SOURCES = [
+  ['Silencer Summit', /^TBAC Silencer Summit \d{4}$/],
+  ['OpenPew', /^OpenPew$/],
+];
+export const sourceOf = tester => SOURCES.find(([, names]) => names.test(tester))?.[0] ?? null;
+
 export function parseCsv(text) {
   const records = [];
   let record = [], field = '', quoted = false, line = 1, start = 1;

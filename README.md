@@ -15,7 +15,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
-| `tester` | Name of the tester |
+| `tester` | Name of the tester, spelled the same way as existing rows. A new tester also needs [adding as a source](#sources) |
 | `test_url` | Link to the test |
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
@@ -36,7 +36,7 @@ Tests can come from any source. The scores are calculated the same way for all o
 To add a source:
 
 1. Check that its terms allow the data to be used, and what credit it asks for.
-2. Add its tests to `data/tests.csv`, with its name in `tester`.
+2. Add its tests to `data/tests.csv`, with its name in `tester`, and add that name to `SOURCES` in `data.js`. The page shows a note when the tests in view come from more than one source.
 3. Add it to the table above and the one in `methodology.html`, linked to the tester's own description of its method. If HushIndex calculates the AHAAH results, write a `methodology-<source>.html` page instead, using the Silencer Summit one as a model.
 4. Add its credit to the "Data sources" list at the bottom of `index.html`, `methodology.html` and `how-to-use.html`.
 

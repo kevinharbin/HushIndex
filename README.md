@@ -19,7 +19,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 
-Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. Put a value in double quotes if it contains a comma. Bullet weight, load and other conditions belong in the linked test.
+Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma. Bullet weight, load and other conditions belong in the linked test.
 
 Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
 

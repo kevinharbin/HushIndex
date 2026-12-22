@@ -49,6 +49,7 @@ a { color: inherit; text-underline-offset: 3px; }
 #plot { position: relative; background: var(--surface); border: 1px solid var(--grid); border-radius: 6px; }
 #plot svg { display: block; width: 100%; }
 #plot text { fill: var(--ink-2); font-size: 12px; }
+#plot .star { fill: var(--ink); font-size: 18px; pointer-events: none; }
 .grid { stroke: var(--grid); }
 .axis { stroke: var(--axis); }
 .mark { stroke: var(--surface); stroke-width: 2; }

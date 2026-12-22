@@ -31,6 +31,9 @@ function svg(tag, attrs = {}, text) {
 }
 
 const scored = t => t.ear_score !== null || t.muzzle_score !== null;
+// Tested at one position only: the graph uses that score on both axes, with an asterisk.
+const oneSided = t => scored(t) && (t.ear_score === null || t.muzzle_score === null);
+const scoreText = t => `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}${oneSided(t) ? '*' : ''}`;
 
 function applyFilters() {
   const f = Object.fromEntries(new FormData(filters));
@@ -91,10 +94,10 @@ function mark(i, x, y) {   // shape as well as color, so color is never the only
 }
 
 function renderGraph() {
-  const points = shown.filter(t => t.ear_score !== null && t.muzzle_score !== null);
+  const points = shown.filter(scored);
   const missing = shown.length - points.length;
   $('unplotted').textContent = missing
-    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because AHAAH results are missing for the ear, the muzzle or both.` : '';
+    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because they have no AHAAH results yet.` : '';
 
   const names = [...colored];
   if (tests.some(t => slot(t) === 3)) names.push('Other');
@@ -103,6 +106,8 @@ function renderGraph() {
     key.append(mark(i, 0, 0));
     return el('li', {}, key, n);
   }));
+
+  $('star-note').hidden = !points.some(oneSided);
 
   hideTip();
   $('plot').querySelector('svg')?.remove();
@@ -122,17 +127,18 @@ function renderGraph() {
   s.append(
     svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Ear score (higher is better)'),
     svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'));
-  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have both scores yet.' : 'No tests match these filters.'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores yet.' : 'No tests match these filters.'));
 
   marks = points.map(t => {
-    const p = { t, x: x(t.ear_score), y: y(t.muzzle_score) };
+    const p = { t, x: x(t.ear_score ?? t.muzzle_score), y: y(t.muzzle_score ?? t.ear_score) };
     p.node = mark(slot(t), p.x, p.y);
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');
-    p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`);
+    p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ${scoreText(t)}`);
     p.node.addEventListener('focus', () => showTip(p));
     p.node.addEventListener('blur', hideTip);
     s.append(p.node);
+    if (oneSided(t)) s.append(svg('text', { x: p.x + 7, y: p.y - 1, class: 'star', 'aria-hidden': 'true' }, '*'));
     return p;
   });
   const track = e => {
@@ -153,7 +159,7 @@ function showTip(p) {
   same.forEach(o => o.node.classList.add('on'));
   const items = same.slice(0, 5).map(({ t }) => el('div', {},
     el('strong', {}, t.suppressor),
-    el('span', {}, `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`),
+    el('span', {}, scoreText(t)),
     el('span', {}, `${t.ammo}, ${t.host}`), el('span', {}, `${t.tester}, ${t.test_date}`)));
   if (same.length > 5) items.push(el('div', {}, `and ${same.length - 5} more here`));
   const tip = $('tip');

@@ -28,7 +28,7 @@ Don't add scores. They are always calculated. Every pull request is checked for 
 
 The Silencer Summit rows come from the 2024, 2025 and 2026 SILENCER SUMMIT, published by Thunder Beast Arms (TBAC) on its [consolidated results page](https://thunderbeastarms.com/sound/consolidated/). TBAC allows anyone to use the numbers and recordings if they are credited this way. Bare muzzle tests are included for comparison.
 
-TBAC doesn't publish AHAAH results, so these rows have no scores yet. It does publish recordings of every shot, linked from each year's page, which could be run through AHAAH.
+TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) explains how. So far that covers three suppressors for each ammo and host: the quietest, the middle one and the loudest by TBAC's sound level at the shooter's ear. The other rows have no scores yet.
 
 `ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 

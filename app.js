@@ -69,7 +69,7 @@ function cell(t, k, type) {
   if (k === 'ammo') return el('td', { className: 'wrap ammo' }, t.ammo, t.load && el('span', { className: 'load' }, t.load));
   if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
   if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
-  if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
+  if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : t[k].toFixed(2));
   return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
 }
 
@@ -150,6 +150,7 @@ function renderGraph() {
     svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher is better)'));
   if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores yet.' : 'No tests match these filters.'));
 
+  const stars = [];   // drawn last, so other marks can't cover them
   marks = points.map(t => {
     const p = { t, x: x(t.muzzle_score ?? t.ear_score), y: y(t.ear_score ?? t.muzzle_score) };
     p.node = mark(slot(t), p.x, p.y);
@@ -159,9 +160,10 @@ function renderGraph() {
     p.node.addEventListener('focus', () => showTip(p));
     p.node.addEventListener('blur', hideTip);
     s.append(p.node);
-    if (oneSided(t)) s.append(svg('text', { x: p.x + 7, y: p.y - 1, class: 'star', 'aria-hidden': 'true' }, '*'));
+    if (oneSided(t)) stars.push(svg('text', { x: p.x + 7, y: p.y - 1, class: 'star', 'aria-hidden': 'true' }, '*'));
     return p;
   });
+  s.append(...stars);
   const track = e => {
     const box = s.getBoundingClientRect();
     const dist = p => Math.hypot(p.x - (e.clientX - box.left), p.y - (e.clientY - box.top));

@@ -14,7 +14,7 @@
   <p>Suppressor scores from AHAAH results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard.</p>
 </header>
 <main>
-  <p id="unscored-note" class="note" hidden>Tests without scores are waiting for AHAAH results. The source published sound recordings, but no AHAAH numbers.</p>
+  <p id="unscored-note" class="note" hidden>Tests without scores are waiting for AHAAH results. HushIndex calculates them from the sound recordings that Thunder Beast Arms publishes. <a href="methodology.html">How that works</a></p>
   <div id="errors" class="note" role="alert" hidden></div>
 
   <form id="filters" aria-label="Filters">
@@ -47,7 +47,7 @@
     <div class="scroll">
       <table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
     </div>
-    <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower is better.</p>
+    <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower is better. AHUs for Silencer Summit tests are calculated by HushIndex, not by the tester: <a href="methodology.html">see the methodology</a>.</p>
   </section>
   <section id="graph-view" aria-label="Graph" hidden>
     <ul id="legend" aria-label="Ammo"></ul>
@@ -60,6 +60,7 @@
     <summary><sup>1</sup> How scores are calculated</summary>
     <p>The same equation is applied to the ear results and to the muzzle results. This is the code running on this page:</p>
     <pre id="equation"></pre>
+    <p><a href="methodology.html">How AHUs are calculated from Silencer Summit recordings</a></p>
   </details>
 </main>
 <footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so check the linked test.<br>Silencer Summit test data comes from the 2024, 2025 and 2026 Silencer Summits, hosted by <a href="https://thunderbeastarms.com/sound/consolidated/">Thunder Beast Arms</a>.</footer>

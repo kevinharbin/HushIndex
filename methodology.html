@@ -15,7 +15,7 @@
   <p>Thunder Beast Arms (TBAC) publishes sound recordings from the Silencer Summits, but no AHAAH results. HushIndex runs those recordings through the U.S. Army’s AHAAH program to get them. The AHUs are HushIndex’s own calculations, not TBAC’s.</p>
 </header>
 <main>
-  <p class="note">So far this covers three suppressors for each ammo and host: the quietest, the middle one and the loudest, ranked by TBAC’s average sound level at the shooter’s ear (Leq, dBA). The other Silencer Summit tests don’t have scores yet.</p>
+  <p class="note">So far this covers every bare muzzle test, plus three suppressors for each ammo and host: the quietest, the middle one and the loudest, ranked by TBAC’s average sound level at the shooter’s ear (Leq, dBA). The other Silencer Summit tests don’t have scores yet.</p>
 
   <h2>What an AHU is</h2>
   <p>AHAAH, the Auditory Hazard Assessment Algorithm for Humans, models how a loud, short sound moves through the ear and how much strain it puts on the inner ear. The result is in auditory hazard units (AHU), which the program itself labels ARU. Lower is better. Each shot gets two results:</p>
@@ -86,12 +86,13 @@
 
   <h2>The program and how it was checked</h2>
   <p>The program is <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH version 2.1</a>, the Army Research Laboratory release for MIL-STD-1474E. It is unmodified and runs on Linux through Wine, with a script working its menus. The release includes a sample recording with saved results of 391.0 warned and 2,237 unwarned, and this setup gives the same numbers.</p>
-  <p>As a check that each recording is matched to the right test, its peak level was compared with the one TBAC publishes. Of 72 microphone averages, 62 agree within 0.5 dB, and half within 0.1 dB. The largest gaps are at the ear on the .300 BLK AR, where all three tests come out 1.6 to 2.5 dB above TBAC’s figure. The cause isn’t known. The muzzle readings in those three tests agree within 0.8 dB.</p>
+  <p>As a check that each recording is matched to the right test, its peak level was compared with the one TBAC publishes. Of 93 microphone averages, 83 agree within 0.5 dB, and half within 0.1 dB. The largest gaps are at the ear on the .300 BLK AR, where all three tests come out 1.6 to 2.5 dB above TBAC’s figure. The cause isn’t known. The muzzle readings in those three tests agree within 0.8 dB.</p>
   <h2>Limits</h2>
   <ul>
     <li>The clip length is a choice. The standard only says to trim recordings to “a suitable length”, so results from other testers may not be directly comparable.</li>
     <li>HushIndex averages the shots. MIL-STD-1474E uses the worst shot instead.</li>
     <li>Shots in the same test can differ a lot, so small gaps between scores may not mean much. In one test the five shots score from 60 to 80 at the ear.</li>
+    <li>The 5.56 NATO bare muzzle test is a single shot. TBAC got only one valid recording and used it twice.</li>
     <li>AHAAH is a model. A better score does not mean a setup is safe without hearing protection.</li>
   </ul>
 </main>

@@ -162,3 +162,4 @@ figcaption { color: var(--ink-2); font-size: 13px; }
   .plain tbody tr { display: table-row; }
   .plain tbody td { display: table-cell; padding: 8px; border-bottom: 1px solid var(--grid); color: var(--ink); }
 }
+footer ul { margin: 4px 0; padding-left: 20px; }

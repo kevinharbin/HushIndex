@@ -24,13 +24,29 @@ Run the audio through AHAAH and average the shots for each position yourself; th
 
 Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
 
-## Silencer Summit data
+## Sources
+
+Tests can come from any source. The scores are calculated the same way for all of them, but each source gets its AHAAH results its own way. [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) covers what is shared and links to the method for each source.
+
+| Source | AHAAH results from | Method |
+|---|---|---|
+| Silencer Summit | HushIndex, from TBAC's recordings | [methodology-silencer-summit.html](https://kevinharbin.github.io/HushIndex/methodology-silencer-summit.html) |
+| OpenPew | OpenPew | [OpenPew's post](https://x.com/op_industries_/status/2040845190714249523) |
+
+To add a source:
+
+1. Check that its terms allow the data to be used, and what credit it asks for.
+2. Add its tests to `data/tests.csv`, with its name in `tester`.
+3. Add it to the table above and the one in `methodology.html`, linked to the tester's own description of its method. If HushIndex calculates the AHAAH results, write a `methodology-<source>.html` page instead, using the Silencer Summit one as a model.
+4. Add its credit to the "Data sources" list at the bottom of `index.html`, `methodology.html` and `how-to-use.html`.
+
+### Silencer Summit
 
 The Silencer Summit rows come from the [2024 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2024/), [2025 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2025/) and [2026 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2026/), by Thunder Beast Arms Corporation (TBAC), using its [consolidated list](https://thunderbeastarms.com/sound/consolidated/). The `tester` column names the year each test came from. Bare muzzle tests are included for comparison.
 
 TBAC lets anyone use its raw data (the numbers, the CSV file and the waveform files) if it is footnoted to the Silencer Summit it came from. Keep that credit if you reuse this data. TBAC's pages, text and graphs are copyrighted and may not be reproduced without its written permission, so don't add them here; link to them instead. HushIndex is not affiliated with TBAC.
 
-TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) explains how. Three Silencer Summit tests have no scores because their recordings couldn't be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight's Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.
+TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology-silencer-summit.html](https://kevinharbin.github.io/HushIndex/methodology-silencer-summit.html) explains how. Three Silencer Summit tests have no scores because their recordings couldn't be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight's Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.
 
 `ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 
@@ -59,9 +75,9 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 
 **AHAAH results**
 
-- Each clip ends about 25 ms after the shot, before most of the wall echoes.
 - The result for a position is the average of its shots, not the worst shot.
-- The muzzle result is the average of the left and right muzzle microphones.
+- Silencer Summit: each clip ends about 25 ms after the shot, before most of the wall echoes.
+- Silencer Summit: the muzzle result is the average of the left and right muzzle microphones.
 
 **Scores**
 
@@ -69,7 +85,7 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 - Scores are calculated when the page loads and never stored in the data.
 - There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
 
-The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html).
+The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) and the method page for each source.
 
 ## Change the equation
 

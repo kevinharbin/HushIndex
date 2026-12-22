@@ -11,11 +11,10 @@
 <body>
 <header>
   <h1>HushIndex</h1>
-  <p>Suppressor scores from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo or places.</p>
+  <p>Suppressor sound tests from different sources, scored the same way from <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard. Use caution when extrapolating from these tests to other guns, ammo or places.</p>
   <p class="nav"><a href="how-to-use.html">How to use</a> · <a href="methodology.html">Methodology</a></p>
 </header>
 <main>
-  <p id="unscored-note" class="note" hidden>HushIndex calculates AHAAH results from the sound recordings that Thunder Beast Arms publishes. A few tests have no score because their recordings couldn’t be found. <a href="methodology.html">How that works</a></p>
   <div id="errors" class="note" role="alert" hidden></div>
 
   <form id="filters" aria-label="Filters">
@@ -37,7 +36,7 @@
       <button type="button" id="show-graph" aria-pressed="false">Graph</button>
     </div>
     <p id="count" aria-live="polite"></p>
-    <button type="button" id="copy-link" title="Copy a link to this view, with its filters and sorting">Copy link</button>
+    <button type="button" id="copy-link" hidden title="Copy a link to this view, with its filters and sorting">Copy link</button>
     <div id="sorter" class="phone">
       <label for="sort-key">Sort by</label>
       <select id="sort-key"></select>
@@ -49,7 +48,7 @@
     <div class="scroll">
       <table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
     </div>
-    <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower means less hazard. AHUs for Silencer Summit tests are calculated by HushIndex, not by the tester: <a href="methodology.html">see the methodology</a>.</p>
+    <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower means less hazard. A dash means there are no AHAAH results. How the AHUs were measured and calculated <a href="methodology.html#sources">depends on the source</a>.</p>
   </section>
   <section id="graph-view" aria-label="Graph" hidden>
     <ul id="legend" aria-label="Ammo"></ul>
@@ -62,10 +61,16 @@
     <summary><sup>1</sup> How scores are calculated</summary>
     <p>The score is based on how many shots it takes to reach 500 AHU, the <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> limit for occasional exposure, using the warned result. About 3 shots scores 0 and about 60,000 scores 100. The same equation is applied to the ear and to the muzzle. This is the code running on this page:</p>
     <pre id="equation"></pre>
-    <p><a href="methodology.html">Full methodology: how AHUs are calculated and turned into scores</a></p>
+    <p><a href="methodology.html">Full methodology, with the method for each source</a></p>
   </details>
 </main>
-<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so <a href="how-to-use.html">read the test conditions</a>.<br>Silencer Summit test data and recordings come from the <a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a> and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). AHUs and scores are HushIndex’s own calculations. HushIndex is not affiliated with TBAC.</footer>
+<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so <a href="how-to-use.html">read the test conditions</a>.
+  <br>Data sources:
+  <ul>
+    <li><a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a> and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). HushIndex calculated the AHUs from TBAC’s recordings.</li>
+    <li><a href="https://x.com/op_industries_/status/2040845190714249523">OpenPew</a>, which published its own AHUs.</li>
+  </ul>
+  Scores are HushIndex’s own calculations. HushIndex is not affiliated with these sources.</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

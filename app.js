@@ -53,7 +53,9 @@ function viewUrl() {
   return url.href;
 }
 let saving;
-function saveView() {   // short wait, because browsers limit how often the address can change
+function saveView() {
+  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered or sorted
+  // short wait, because browsers limit how often the address can change
   clearTimeout(saving);
   saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
 }
@@ -249,7 +251,6 @@ function setup() {
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
-  $('unscored-note').hidden = tests.every(scored);
 
   const menus = [...filters.querySelectorAll('.multi')];
   for (const menu of menus) {

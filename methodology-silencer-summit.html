@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silencer Summit method - HushIndex</title>
+<meta name="description" content="How HushIndex calculates AHUs from the Silencer Summit sound recordings.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="prose">
+<header>
+  <p class="nav"><a href="./">← All tests</a> · <a href="methodology.html">Methodology for all sources</a> · <a href="how-to-use.html">How to use</a></p>
+  <h1>Silencer Summit method</h1>
+  <p>This page covers only the Silencer Summit tests. Thunder Beast Arms (TBAC) publishes sound recordings from them, but no AHAAH results. HushIndex runs those recordings through the U.S. Army’s <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> program to get AHUs. They are HushIndex’s own calculations, not TBAC’s.</p>
+</header>
+<main>
+  <p class="note">Three Silencer Summit tests have no scores because their recordings couldn’t be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight’s Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.</p>
+
+  <h2>The recordings</h2>
+  <p>TBAC fired five shots per test, indoors, from a fixed stand with no shooter in the way. Three microphones recorded every shot at 262,144 samples per second. The Army standard, MIL-STD-1474E, asks for at least 192,000.</p>
+  <ul>
+    <li><strong>Ear</strong> uses the shooter’s ear microphone.</li>
+    <li><strong>Muzzle</strong> is the average of the microphones 1 meter to the left and right of the muzzle.</li>
+  </ul>
+
+  <h2>Which part of each recording is used</h2>
+  <figure>
+    <div class="wide">
+<svg viewBox="0 0 900 320" role="img" aria-labelledby="wave-title"><title id="wave-title">Pressure over time for one shot. The part used runs from 5 milliseconds before the shot to 75 milliseconds on the recording.</title>
+<rect class="used" x="106.8" y="34" width="270.3" height="242"/>
+<line class="grid" x1="52" x2="888" y1="276.0" y2="276.0"/><text x="44" y="280.0" text-anchor="end">-150</text>
+<line class="grid" x1="52" x2="888" y1="215.5" y2="215.5"/><text x="44" y="219.5" text-anchor="end">-75</text>
+<line class="axis" x1="52" x2="888" y1="155.0" y2="155.0"/><text x="44" y="159.0" text-anchor="end">0</text>
+<line class="grid" x1="52" x2="888" y1="94.5" y2="94.5"/><text x="44" y="98.5" text-anchor="end">75</text>
+<line class="grid" x1="52" x2="888" y1="34.0" y2="34.0"/><text x="44" y="38.0" text-anchor="end">150</text>
+<text x="52.0" y="294" text-anchor="middle">40</text>
+<text x="144.9" y="294" text-anchor="middle">50</text>
+<text x="237.8" y="294" text-anchor="middle">60</text>
+<text x="330.7" y="294" text-anchor="middle">70</text>
+<text x="423.6" y="294" text-anchor="middle">80</text>
+<text x="516.4" y="294" text-anchor="middle">90</text>
+<text x="609.3" y="294" text-anchor="middle">100</text>
+<text x="702.2" y="294" text-anchor="middle">110</text>
+<text x="795.1" y="294" text-anchor="middle">120</text>
+<text x="888.0" y="294" text-anchor="middle">130</text>
+<path class="wave" d="M52.7 154.9L54.2 154.8L55.7 154.9L57.2 154.9L58.7 155.1L60.2 154.8L61.7 154.9L63.2 154.9L64.7 154.9L66.2 154.9L67.7 154.9L69.2 155.0L70.7 155.0L72.2 155.1L73.6 154.9L75.1 154.9L76.6 154.9L78.1 154.9L79.6 154.9L81.1 154.9L82.6 155.0L84.1 155.0L85.6 155.0L87.1 155.0L88.6 155.0L90.1 155.1L91.6 155.1L93.1 155.2L94.5 155.1L96.0 155.0L97.5 155.0L99.0 155.1L100.5 155.2L102.0 155.0L103.5 154.8L105.0 154.8L106.5 154.7L108.0 154.8L109.5 155.1L111.0 155.0L112.5 155.0L114.0 154.0L115.4 150.6L116.9 147.2L118.4 145.8L119.9 137.5L121.4 140.4L122.9 147.6L124.4 152.0L125.9 140.2L127.4 153.2L128.9 152.7L130.4 140.0L131.9 130.7L133.4 141.3L134.9 134.9L136.3 133.6L137.8 138.8L139.3 138.5L140.8 138.6L142.3 143.6L143.8 141.6L145.3 153.6L146.8 140.0L148.3 148.2L149.8 144.1L151.3 149.0L152.8 37.9L154.3 110.2L155.8 113.0L157.2 124.2L158.7 104.9L160.2 127.3L161.7 115.1L163.2 103.6L164.7 83.4L166.2 114.1L167.7 106.6L169.2 119.3L170.7 117.6L172.2 126.2L173.7 107.4L175.2 99.4L176.7 113.0L178.1 95.2L179.6 106.8L181.1 70.8L182.6 64.6L184.1 121.2L185.6 90.9L187.1 70.0L188.6 117.2L190.1 111.2L191.6 106.9L193.1 120.7L194.6 94.9L196.1 121.3L197.6 77.2L199.0 99.1L200.5 134.3L202.0 99.2L203.5 85.6L205.0 123.2L206.5 130.6L208.0 83.7L209.5 88.6L211.0 121.6L212.5 103.0L214.0 102.3L215.5 124.8L217.0 94.4L218.5 104.3L219.9 116.4L221.4 71.4L222.9 74.5L224.4 111.9L225.9 112.6L227.4 126.3L228.9 80.8L230.4 81.7L231.9 114.3L233.4 122.8L234.9 108.9L236.4 78.9L237.9 94.0L239.4 104.9L240.8 116.2L242.3 54.2L243.8 109.8L245.3 101.6L246.8 102.0L248.3 111.3L249.8 109.8L251.3 95.7L252.8 100.8L254.3 101.3L255.8 122.4L257.3 111.0L258.8 98.7L260.3 101.9L261.7 108.2L263.2 88.6L264.7 100.3L266.2 81.6L267.7 106.2L269.2 121.8L270.7 78.2L272.2 107.2L273.7 100.1L275.2 110.6L276.7 96.7L278.2 85.5L279.7 104.8L281.2 99.9L282.6 104.1L284.1 90.5L285.6 89.8L287.1 111.9L288.6 90.8L290.1 116.2L291.6 85.5L293.1 71.9L294.6 96.5L296.1 104.2L297.6 108.7L299.1 99.7L300.6 111.6L302.1 115.6L303.5 115.4L305.0 116.2L306.5 120.8L308.0 80.6L309.5 117.0L311.0 114.0L312.5 127.1L314.0 99.1L315.5 76.7L317.0 110.2L318.5 123.4L320.0 124.9L321.5 120.0L323.0 112.6L324.4 107.8L325.9 131.0L327.4 125.4L328.9 132.0L330.4 108.9L331.9 129.5L333.4 106.5L334.9 134.9L336.4 137.0L337.9 125.5L339.4 113.9L340.9 125.9L342.4 124.8L343.9 117.5L345.3 131.5L346.8 117.3L348.3 138.2L349.8 132.1L351.3 123.4L352.8 134.9L354.3 126.3L355.8 135.4L357.3 136.5L358.8 129.9L360.3 120.4L361.8 112.9L363.3 128.5L364.8 135.6L366.2 138.5L367.7 135.6L369.2 135.2L370.7 133.5L372.2 135.8L373.7 130.5L375.2 129.1L376.7 142.7L378.2 133.7L379.7 138.2L381.2 129.7L382.7 140.6L384.2 130.5L385.7 132.7L387.1 129.7L388.6 136.5L390.1 136.6L391.6 133.4L393.1 144.4L394.6 142.1L396.1 124.9L397.6 130.3L399.1 134.3L400.6 136.8L402.1 135.9L403.6 134.1L405.1 122.3L406.6 129.4L408.0 128.6L409.5 132.5L411.0 130.1L412.5 123.7L414.0 136.9L415.5 129.9L417.0 137.2L418.5 132.8L420.0 143.5L421.5 128.6L423.0 142.1L424.5 128.1L426.0 131.2L427.5 138.6L428.9 123.2L430.4 130.8L431.9 140.0L433.4 134.9L434.9 132.1L436.4 122.0L437.9 137.7L439.4 139.7L440.9 133.0L442.4 134.9L443.9 141.9L445.4 139.5L446.9 141.2L448.4 141.1L449.8 104.3L451.3 119.0L452.8 131.8L454.3 139.0L455.8 130.5L457.3 118.2L458.8 137.7L460.3 131.2L461.8 144.2L463.3 129.8L464.8 142.7L466.3 118.5L467.8 140.7L469.3 128.0L470.7 140.8L472.2 137.6L473.7 139.0L475.2 127.6L476.7 141.2L478.2 135.9L479.7 128.9L481.2 131.8L482.7 124.6L484.2 121.4L485.7 138.7L487.2 110.6L488.7 132.8L490.2 126.0L491.6 129.3L493.1 135.8L494.6 137.2L496.1 134.8L497.6 140.1L499.1 142.4L500.6 139.2L502.1 134.5L503.6 134.2L505.1 133.4L506.6 128.9L508.1 130.9L509.6 125.5L511.1 132.5L512.5 134.6L514.0 136.0L515.5 134.6L517.0 136.5L518.5 140.0L520.0 136.6L521.5 121.5L523.0 126.0L524.5 143.0L526.0 138.6L527.5 138.3L529.0 145.6L530.5 132.6L532.0 126.4L533.4 146.8L534.9 133.9L536.4 142.7L537.9 137.0L539.4 119.0L540.9 134.1L542.4 135.6L543.9 129.7L545.4 134.0L546.9 133.6L548.4 133.3L549.9 118.2L551.4 136.8L552.9 142.2L554.3 116.3L555.8 145.9L557.3 130.5L558.8 143.9L560.3 145.9L561.8 144.0L563.3 133.5L564.8 143.3L566.3 134.5L567.8 133.9L569.3 128.0L570.8 150.2L572.3 124.1L573.8 147.3L575.2 141.9L576.7 143.4L578.2 140.8L579.7 144.0L581.2 142.0L582.7 140.1L584.2 138.2L585.7 143.9L587.2 139.7L588.7 141.1L590.2 148.5L591.7 131.1L593.2 127.7L594.7 138.7L596.1 132.6L597.6 140.0L599.1 135.4L600.6 132.7L602.1 138.8L603.6 122.8L605.1 133.0L606.6 140.6L608.1 137.2L609.6 146.3L611.1 123.3L612.6 127.4L614.1 140.3L615.6 142.2L617.0 140.3L618.5 155.0L620.0 135.7L621.5 123.2L623.0 122.6L624.5 136.2L626.0 145.0L627.5 137.6L629.0 134.8L630.5 128.6L632.0 132.7L633.5 148.0L635.0 132.3L636.5 136.1L637.9 135.8L639.4 149.5L640.9 137.6L642.4 142.8L643.9 141.1L645.4 145.7L646.9 136.5L648.4 141.5L649.9 125.2L651.4 144.1L652.9 132.9L654.4 138.6L655.9 141.6L657.4 145.7L658.8 142.8L660.3 135.4L661.8 136.9L663.3 144.5L664.8 134.1L666.3 133.2L667.8 139.4L669.3 136.3L670.8 142.7L672.3 149.7L673.8 154.0L675.3 133.1L676.8 139.3L678.3 138.3L679.7 140.3L681.2 149.1L682.7 146.2L684.2 138.0L685.7 150.0L687.2 140.0L688.7 130.7L690.2 139.5L691.7 140.7L693.2 143.8L694.7 128.6L696.2 146.8L697.7 134.8L699.2 134.1L700.6 153.1L702.1 146.7L703.6 142.8L705.1 136.0L706.6 144.9L708.1 147.3L709.6 155.7L711.1 144.7L712.6 139.7L714.1 133.0L715.6 152.9L717.1 144.5L718.6 138.8L720.1 142.6L721.5 146.6L723.0 147.5L724.5 142.0L726.0 141.6L727.5 141.3L729.0 145.6L730.5 140.1L732.0 139.0L733.5 139.1L735.0 156.1L736.5 138.2L738.0 143.2L739.5 146.3L741.0 148.3L742.4 142.4L743.9 145.0L745.4 136.6L746.9 148.8L748.4 141.6L749.9 145.2L751.4 154.8L752.9 143.9L754.4 143.9L755.9 141.1L757.4 148.7L758.9 140.3L760.4 141.1L761.9 135.8L763.3 148.9L764.8 146.7L766.3 146.7L767.8 138.2L769.3 138.3L770.8 136.5L772.3 143.1L773.8 141.7L775.3 144.3L776.8 148.4L778.3 144.5L779.8 154.6L781.3 149.4L782.8 138.4L784.2 145.7L785.7 140.5L787.2 138.4L788.7 139.8L790.2 141.2L791.7 148.8L793.2 139.5L794.7 142.8L796.2 151.6L797.7 146.7L799.2 131.6L800.7 143.9L802.2 140.2L803.7 142.9L805.1 150.0L806.6 145.0L808.1 135.8L809.6 137.9L811.1 139.8L812.6 145.1L814.1 139.1L815.6 141.8L817.1 142.2L818.6 147.3L820.1 135.9L821.6 153.3L823.1 144.4L824.6 156.2L826.0 148.3L827.5 143.1L829.0 141.5L830.5 142.0L832.0 154.1L833.5 147.7L835.0 147.6L836.5 147.1L838.0 151.0L839.5 150.3L841.0 153.6L842.5 146.2L844.0 146.0L845.5 143.5L846.9 142.9L848.4 147.5L849.9 146.3L851.4 149.7L852.9 145.3L854.4 142.1L855.9 148.1L857.4 149.2L858.9 144.6L860.4 142.4L861.9 148.2L863.4 149.6L864.9 149.4L866.4 147.8L867.8 140.3L869.3 150.1L870.8 143.6L872.3 147.5L873.8 151.6L875.3 146.3L876.8 150.2L878.3 137.0L879.8 141.8L881.3 142.1L882.8 150.2L884.3 158.0L885.8 156.7L887.3 144.0L887.3 157.1L885.8 172.2L884.3 168.1L882.8 157.2L881.3 163.0L879.8 152.0L878.3 161.5L876.8 161.4L875.3 158.6L873.8 163.8L872.3 160.7L870.8 155.4L869.3 160.6L867.8 166.0L866.4 169.1L864.9 161.8L863.4 158.9L861.9 156.7L860.4 169.2L858.9 160.7L857.4 162.9L855.9 164.3L854.4 169.5L852.9 171.1L851.4 168.6L849.9 160.3L848.4 158.5L846.9 164.6L845.5 163.2L844.0 157.5L842.5 154.9L841.0 160.8L839.5 169.0L838.0 165.2L836.5 166.4L835.0 176.8L833.5 171.3L832.0 167.3L830.5 161.2L829.0 162.2L827.5 166.9L826.0 168.1L824.6 168.2L823.1 165.7L821.6 181.2L820.1 159.2L818.6 159.4L817.1 159.7L815.6 162.9L814.1 173.2L812.6 164.5L811.1 158.0L809.6 159.4L808.1 152.6L806.6 158.1L805.1 177.3L803.7 163.4L802.2 163.4L800.7 158.5L799.2 164.2L797.7 172.8L796.2 172.1L794.7 165.3L793.2 159.7L791.7 168.9L790.2 163.8L788.7 165.8L787.2 167.4L785.7 177.6L784.2 173.0L782.8 167.0L781.3 169.6L779.8 162.6L778.3 162.2L776.8 165.1L775.3 169.2L773.8 158.2L772.3 164.4L770.8 172.2L769.3 177.8L767.8 158.2L766.3 161.2L764.8 165.5L763.3 179.9L761.9 163.8L760.4 169.7L758.9 165.1L757.4 162.4L755.9 163.8L754.4 175.5L752.9 172.5L751.4 169.0L749.9 160.9L748.4 165.8L746.9 169.7L745.4 165.8L743.9 171.2L742.4 165.8L741.0 162.7L739.5 172.1L738.0 168.6L736.5 158.6L735.0 178.8L733.5 158.1L732.0 163.7L730.5 164.7L729.0 167.4L727.5 163.6L726.0 169.1L724.5 166.6L723.0 163.5L721.5 166.7L720.1 171.1L718.6 162.5L717.1 163.5L715.6 162.9L714.1 163.0L712.6 170.3L711.1 164.5L709.6 165.8L708.1 166.9L706.6 170.8L705.1 162.5L703.6 171.6L702.1 175.0L700.6 169.4L699.2 166.2L697.7 167.2L696.2 165.8L694.7 158.3L693.2 161.7L691.7 171.6L690.2 171.3L688.7 170.5L687.2 164.2L685.7 168.5L684.2 158.5L682.7 166.9L681.2 168.5L679.7 164.2L678.3 165.1L676.8 173.2L675.3 163.9L673.8 174.1L672.3 167.9L670.8 166.9L669.3 160.3L667.8 169.3L666.3 164.7L664.8 163.0L663.3 175.0L661.8 173.2L660.3 168.8L658.8 167.3L657.4 166.2L655.9 162.1L654.4 173.5L652.9 170.1L651.4 172.7L649.9 181.8L648.4 165.2L646.9 177.3L645.4 164.5L643.9 172.3L642.4 166.8L640.9 169.1L639.4 177.1L637.9 169.1L636.5 176.9L635.0 165.6L633.5 166.1L632.0 176.8L630.5 171.8L629.0 163.2L627.5 174.2L626.0 175.4L624.5 170.2L623.0 178.2L621.5 170.0L620.0 167.2L618.5 175.1L617.0 170.1L615.6 167.6L614.1 177.5L612.6 168.0L611.1 176.7L609.6 192.5L608.1 162.3L606.6 167.8L605.1 171.1L603.6 167.6L602.1 184.8L600.6 175.3L599.1 177.5L597.6 184.7L596.1 175.1L594.7 177.2L593.2 183.5L591.7 186.9L590.2 178.6L588.7 167.1L587.2 169.7L585.7 170.5L584.2 173.3L582.7 165.9L581.2 172.8L579.7 175.7L578.2 180.7L576.7 181.7L575.2 172.7L573.8 175.0L572.3 168.4L570.8 169.8L569.3 168.4L567.8 159.4L566.3 164.9L564.8 177.0L563.3 169.1L561.8 163.8L560.3 188.0L558.8 167.3L557.3 162.1L555.8 179.6L554.3 179.9L552.9 164.4L551.4 188.6L549.9 173.6L548.4 167.7L546.9 165.9L545.4 184.7L543.9 172.1L542.4 186.8L540.9 171.9L539.4 167.6L537.9 185.6L536.4 190.7L534.9 173.7L533.4 170.7L532.0 179.3L530.5 172.5L529.0 178.5L527.5 163.5L526.0 170.3L524.5 171.8L523.0 178.7L521.5 176.3L520.0 183.8L518.5 173.2L517.0 173.2L515.5 172.9L514.0 174.1L512.5 173.5L511.1 188.5L509.6 177.2L508.1 170.8L506.6 177.4L505.1 185.9L503.6 181.3L502.1 180.2L500.6 177.4L499.1 175.3L497.6 176.3L496.1 179.9L494.6 175.3L493.1 172.6L491.6 189.8L490.2 166.3L488.7 168.6L487.2 164.7L485.7 168.4L484.2 172.2L482.7 181.9L481.2 189.6L479.7 176.5L478.2 182.7L476.7 192.2L475.2 166.8L473.7 181.0L472.2 176.4L470.7 176.2L469.3 176.8L467.8 175.9L466.3 171.2L464.8 176.2L463.3 162.2L461.8 182.3L460.3 160.7L458.8 175.4L457.3 170.9L455.8 178.8L454.3 166.8L452.8 183.5L451.3 185.9L449.8 170.1L448.4 181.1L446.9 186.5L445.4 171.3L443.9 189.5L442.4 166.9L440.9 183.1L439.4 178.3L437.9 174.5L436.4 166.8L434.9 180.2L433.4 172.1L431.9 180.1L430.4 178.6L428.9 181.7L427.5 176.1L426.0 174.2L424.5 171.1L423.0 178.9L421.5 173.9L420.0 169.3L418.5 175.2L417.0 176.2L415.5 177.8L414.0 181.4L412.5 179.0L411.0 183.6L409.5 177.5L408.0 178.7L406.6 179.1L405.1 177.7L403.6 167.8L402.1 175.0L400.6 172.9L399.1 171.6L397.6 170.6L396.1 176.6L394.6 172.6L393.1 172.7L391.6 169.2L390.1 176.6L388.6 170.8L387.1 175.8L385.7 171.9L384.2 171.5L382.7 170.8L381.2 168.3L379.7 168.3L378.2 169.4L376.7 179.1L375.2 164.4L373.7 172.9L372.2 170.3L370.7 172.5L369.2 171.5L367.7 167.2L366.2 175.3L364.8 178.8L363.3 173.9L361.8 175.1L360.3 181.2L358.8 167.1L357.3 170.3L355.8 185.2L354.3 175.2L352.8 171.2L351.3 180.0L349.8 170.5L348.3 161.5L346.8 178.1L345.3 169.9L343.9 202.8L342.4 181.9L340.9 174.8L339.4 186.2L337.9 173.0L336.4 169.7L334.9 171.8L333.4 185.4L331.9 182.4L330.4 181.8L328.9 186.5L327.4 176.5L325.9 173.4L324.4 183.6L323.0 185.9L321.5 185.3L320.0 178.8L318.5 183.8L317.0 184.0L315.5 205.2L314.0 192.0L312.5 186.7L311.0 205.0L309.5 183.7L308.0 193.7L306.5 187.6L305.0 182.3L303.5 177.6L302.1 186.1L300.6 199.3L299.1 190.0L297.6 188.3L296.1 202.5L294.6 210.3L293.1 196.0L291.6 214.7L290.1 207.1L288.6 221.9L287.1 205.2L285.6 192.0L284.1 204.8L282.6 196.2L281.2 218.1L279.7 216.0L278.2 191.0L276.7 234.8L275.2 187.6L273.7 204.7L272.2 206.4L270.7 198.4L269.2 188.2L267.7 195.7L266.2 226.3L264.7 205.8L263.2 194.8L261.7 186.7L260.3 185.6L258.8 217.0L257.3 202.8L255.8 179.7L254.3 221.4L252.8 184.3L251.3 192.8L249.8 201.1L248.3 198.3L246.8 191.5L245.3 196.2L243.8 186.4L242.3 187.8L240.8 193.7L239.4 190.1L237.9 215.7L236.4 198.0L234.9 184.9L233.4 200.2L231.9 193.8L230.4 201.8L228.9 198.8L227.4 190.8L225.9 207.4L224.4 195.9L222.9 190.0L221.4 200.6L219.9 191.2L218.5 186.0L217.0 196.8L215.5 191.9L214.0 196.5L212.5 186.1L211.0 186.8L209.5 190.9L208.0 198.5L206.5 208.9L205.0 186.4L203.5 192.1L202.0 198.8L200.5 200.9L199.0 212.9L197.6 209.1L196.1 181.8L194.6 194.5L193.1 198.9L191.6 224.2L190.1 200.4L188.6 194.3L187.1 206.8L185.6 192.7L184.1 204.4L182.6 208.6L181.1 198.0L179.6 205.0L178.1 198.4L176.7 187.5L175.2 201.6L173.7 205.6L172.2 209.8L170.7 184.0L169.2 207.6L167.7 191.3L166.2 197.9L164.7 196.4L163.2 175.7L161.7 182.3L160.2 174.2L158.7 179.5L157.2 197.4L155.8 180.4L154.3 187.1L152.8 157.5L151.3 162.0L149.8 169.5L148.3 167.6L146.8 166.4L145.3 183.1L143.8 167.0L142.3 160.0L140.8 172.8L139.3 168.3L137.8 173.1L136.3 173.5L134.9 176.6L133.4 170.0L131.9 174.6L130.4 162.9L128.9 177.9L127.4 169.2L125.9 167.5L124.4 166.9L122.9 159.2L121.4 168.0L119.9 161.2L118.4 160.5L116.9 158.1L115.4 157.3L114.0 156.3L112.5 156.1L111.0 155.2L109.5 155.3L108.0 155.2L106.5 155.0L105.0 155.1L103.5 155.1L102.0 155.3L100.5 155.3L99.0 155.4L97.5 155.3L96.0 155.3L94.5 155.3L93.1 155.3L91.6 155.4L90.1 155.3L88.6 155.2L87.1 155.2L85.6 155.2L84.1 155.3L82.6 155.1L81.1 155.2L79.6 155.1L78.1 155.1L76.6 155.0L75.1 155.1L73.6 155.1L72.2 155.2L70.7 155.2L69.2 155.1L67.7 155.1L66.2 155.1L64.7 154.9L63.2 155.1L61.7 155.1L60.2 155.2L58.7 155.2L57.2 155.1L55.7 155.1L54.2 155.0L52.7 155.0Z"/>
+<line class="edge" x1="106.8" x2="106.8" y1="34" y2="276"/>
+<line class="edge" x1="377.1" x2="377.1" y1="34" y2="276"/>
+<text class="lab" x="242.0" y="22" text-anchor="middle">Used for the calculation</text><text class="lab" x="632.6" y="22" text-anchor="middle">Left out: echoes from the walls</text>
+<text x="470.0" y="314" text-anchor="middle">Time on the recording (ms)</text><text transform="translate(12 155.0) rotate(-90)" text-anchor="middle">Pressure (Pa)</text></svg>
+    </div>
+    <figcaption>One shot at the shooter’s ear: FPM Nyati on the .308 rifle. Drawn by HushIndex from recording data from the 2024 SILENCER SUMMIT.</figcaption>
+  </figure>
+  <p>AHAAH adds up hazard over the whole clip, so the clip’s length changes the result. Each clip ends at 75 ms on the recording, about 25 ms after the shot. TBAC <a href="https://thunderbeastarms.com/sound/summit2025/#EXPERIMENTAL-SETUP">found that echoes from the walls arrive at about that point</a> and ends its own sound level measurement there too. Past it, the clip would be measuring the building.</p>
+  <h3>How much the cutoff changes the result</h3>
+  <p>This matters most for quiet suppressors. These are AHU for the same shots with two cutoffs:</p>
+  <ul>
+    <li><strong>Short clip:</strong> ends 25 ms after the shot, before most of the wall echoes. This is what HushIndex uses.</li>
+    <li><strong>Long clip:</strong> ends 120 ms after the shot, so it includes the wall echoes.</li>
+  </ul>
+  <div class="scroll">
+    <table class="plain">
+      <caption>AHU at the shooter’s ear, where lower means less hazard. Each is the average of five shots, calculated from 2024 SILENCER SUMMIT recordings.</caption>
+      <thead>
+        <tr><th scope="col" rowspan="2">Suppressor and ammo</th><th scope="colgroup" colspan="2" class="num">Unwarned</th><th scope="colgroup" colspan="2" class="num">Warned</th></tr>
+        <tr><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FPM Nyati<span class="load">.308 Win</span></td><td class="num">8.70</td><td class="num">25.34</td><td class="num">1.39</td><td class="num">17.02</td></tr>
+        <tr><td>FPM Dirty Dachshund<span class="load">.308 Win</span></td><td class="num">11.02</td><td class="num">28.27</td><td class="num">1.59</td><td class="num">18.15</td></tr>
+        <tr><td>FPM Nein<span class="load">.308 Win</span></td><td class="num">33.16</td><td class="num">57.28</td><td class="num">5.37</td><td class="num">28.26</td></tr>
+        <tr><td>FPM Dirty Dachshund<span class="load">5.56 NATO</span></td><td class="num">167.96</td><td class="num">174.85</td><td class="num">26.43</td><td class="num">33.47</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The long clip gives higher AHU every time because everything after the cutoff, mostly echoes, adds hazard. For the quietest test here, FPM Nyati, warned AHU is about 12 times as high. For the loudest, FPM Dirty Dachshund on 5.56 NATO, it is about 1.3 times as high.</p>
+  <p>The echo from the ground arrives about 7 ms after the shot and overlaps it, so it can’t be removed. The bullet’s supersonic crack is also left in.</p>
+
+  <h2>Steps for each shot</h2>
+  <ol>
+    <li>Subtract the microphone’s resting level, measured before the shot, so silence sits at zero.</li>
+    <li>Find the start of the shot: the first point that reaches 134 dB, which is where AHAAH starts the ear’s reflex. If a shot never gets that loud, use the first point that reaches a tenth of its peak. Sounds after the 75 ms cutoff are ignored.</li>
+    <li>Keep 5 ms before the start, which AHAAH requires, and everything up to 75 ms on the recording. Fade both ends briefly so the cuts don’t add a click.</li>
+    <li>Run the clip through the program as a free-field recording with no hearing protection, once warned and once unwarned.</li>
+    <li>Take the highest result among the 23 places along the inner ear that the program checks. This is the number the program shows on screen.</li>
+  </ol>
+  <p>The five shots are then averaged for each microphone, and the two muzzle microphones are averaged together. HushIndex calculates the score from those averages, <a href="methodology.html#score">the same way as for every other source</a>.</p>
+
+  <h2>Where bare muzzles land</h2>
+  <p>These tests have no suppressor, so they show the low end of the scale for each gun and load:</p>
+  <div class="scroll">
+    <table class="plain">
+      <caption>Bare muzzle scores, where higher means less modeled hazard. Calculated from 2024, 2025 and 2026 SILENCER SUMMIT recordings.</caption>
+      <thead><tr><th scope="col">Ammo and host</th><th scope="col" class="num">Ear</th><th scope="col" class="num">Muzzle</th></tr></thead>
+      <tbody>
+        <tr><td>.22 LR<span class="load">Sig P322 pistol</span></td><td class="num">21.2</td><td class="num">14.7</td></tr>
+        <tr><td>.300 BLK SUB<span class="load">16" .300 BLK bolt action</span></td><td class="num">16.6</td><td class="num">11.5</td></tr>
+        <tr><td>.300 BLK SUB<span class="load">Daniel Defense 16" .300 BLK AR</span></td><td class="num">15.2</td><td class="num">13.7</td></tr>
+        <tr><td>5.56 NATO<span class="load">Daniel Defense 16" AR-15</span></td><td class="num">6.5</td><td class="num">5.8</td></tr>
+        <tr><td>.308 Win<span class="load">AI-AX 20" bolt action</span></td><td class="num">5.0</td><td class="num">7.5</td></tr>
+        <tr><td>.300 Win Mag<span class="load">Savage 110 26" bolt action</span></td><td class="num">3.3</td><td class="num">4.0</td></tr>
+        <tr><td>9mm<span class="load">Canik METE SFX pistol</span></td><td class="num">1.2</td><td class="num">8.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The program and how it was checked</h2>
+  <p>The program is <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH version 2.1</a>, the Army Research Laboratory release for MIL-STD-1474E. It is unmodified and runs on Linux through Wine, with a script working its menus. The release includes a sample recording with saved results of 391.0 warned and 2,237 unwarned, and this setup gives the same numbers.</p>
+  <p>As a check that each recording is matched to the right test, its highest pressure was compared with the peak TBAC publishes, worked out the same way TBAC does. Of 2,574 microphone averages from 858 tests, 2,572 agree within 0.1 dB, and the largest difference is 0.6 dB.</p>
+
+  <h2 id="limits">Limits of this method</h2>
+  <p>These are specific to the Silencer Summit tests. The <a href="methodology.html#limits">general limits</a> apply as well.</p>
+  <ul>
+    <li>The clip length is HushIndex’s choice. Results from sources that use a different length may not be directly comparable.</li>
+    <li>Shots in the same test can differ a lot, so small gaps between scores may not mean much. In one test the five shots score from 34 to 61 at the ear.</li>
+    <li>The 9mm tests all use a 165gr load <a href="https://www.targetbarn.com/broad-side/?p=7206">advertised at about 800 fps</a>. A 147gr load at about 985 fps carries more energy and would probably score lower, especially at the ear.</li>
+    <li>Two tests use four shots instead of five, because TBAC’s fifth recording is a copy of another shot: B&amp;T SD-762Rotex on .308 Win and Dillon Rifle Co DRC308 on .300 Win Mag.</li>
+    <li>The 5.56 NATO bare muzzle test is a single shot. TBAC has only one valid recording for it.</li>
+  </ul>
+</main>
+<footer>Silencer Summit test data and recordings come from the <a href="https://thunderbeastarms.com/sound/summit2024/">2024 SILENCER SUMMIT</a>, <a href="https://thunderbeastarms.com/sound/summit2025/">2025 SILENCER SUMMIT</a> and <a href="https://thunderbeastarms.com/sound/summit2026/">2026 SILENCER SUMMIT</a>, by Thunder Beast Arms Corporation (TBAC). AHUs and scores are HushIndex’s own calculations. HushIndex is not affiliated with TBAC.</footer>
+</body>
+</html>

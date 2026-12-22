@@ -1,0 +1,11 @@
+suppressor,caliber,test_date,tester,test_url,ear_unwarned,ear_warned,muzzle_unwarned,muzzle_warned
+EXAMPLE Can A,.22 LR,2026-01-10,Example Tester 1,https://example.com/a,2,0.8,9,3
+EXAMPLE Can B,.22 LR,2026-02-14,Example Tester 2,https://example.com/b,3.5,1.2,14,5
+EXAMPLE Can C,.300 BLK,2026-03-02,Example Tester 1,https://example.com/c,12,4,45,16
+EXAMPLE Can D,.308 Win,2026-03-21,Example Tester 1,https://example.com/d,60,22,180,75
+EXAMPLE Can E,.308 Win,2026-04-08,Example Tester 2,https://example.com/e,85,30,260,110
+EXAMPLE Can F,5.56 NATO,2026-05-17,Example Tester 1,https://example.com/f,110,48,190,80
+EXAMPLE Can G,5.56 NATO,2026-06-05,Example Tester 2,https://example.com/g,150,65,340,150
+EXAMPLE Can G,5.56 NATO,2026-07-11,Example Tester 1,https://example.com/g2,240,95,410,170
+EXAMPLE Can H,9mm,2026-08-23,Example Tester 2,https://example.com/h,18,7,70,28
+EXAMPLE Can I,9mm,2026-09-30,Example Tester 1,https://example.com/i,25,9,,

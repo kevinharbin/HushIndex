@@ -1,0 +1,8 @@
+{
+  "name": "hushindex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.js"
+  }
+}

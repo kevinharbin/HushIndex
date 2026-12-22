@@ -1,0 +1,219 @@
+import { loadTests } from './data.js';
+import { score } from './formula.js';
+
+const $ = id => document.getElementById(id);
+const filters = $('filters');
+const fmt = s => (s === null ? '–' : s.toFixed(1));
+
+const COLS = [
+  ['suppressor', 'Suppressor'], ['caliber', 'Caliber'], ['test_date', 'Test date'], ['tester', 'Tester'],
+  ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
+  ['ear_unwarned', 'Ear unwarned', 'ahu'], ['ear_warned', 'Ear warned', 'ahu'],
+  ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
+];
+
+let tests = [], shown = [];
+let sort = { key: 'ear_score', dir: -1 };
+let colored = [];   // the three most-tested calibers; the rest share "Other"
+let axisMax = 100;
+let marks = [];
+
+function el(tag, props = {}, ...children) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...children);
+  return e;
+}
+function svg(tag, attrs = {}, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function applyFilters() {
+  const f = Object.fromEntries(new FormData(filters));
+  const q = f.q.trim().toLowerCase();
+  const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
+  shown = tests.filter(t =>
+    (!q || `${t.suppressor} ${t.tester}`.toLowerCase().includes(q)) &&
+    (!f.caliber || t.caliber === f.caliber) &&
+    (!f.tester || t.tester === f.tester) &&
+    (!f.from || t.test_date >= f.from) &&
+    (!f.to || t.test_date <= f.to) &&
+    atLeast(t.ear_score, f.ear) && atLeast(t.muzzle_score, f.muzzle));
+  $('count').textContent = `${shown.length} of ${tests.length} tests`;
+  render();
+}
+
+function render() {
+  const graph = location.hash === '#graph';
+  $('table-view').hidden = graph;
+  $('graph-view').hidden = !graph;
+  $('show-table').setAttribute('aria-pressed', !graph);
+  $('show-graph').setAttribute('aria-pressed', graph);
+  graph ? renderGraph() : renderTable();
+}
+
+function renderTable() {
+  const { key, dir } = sort;
+  const sorted = [...shown].sort((a, b) => {
+    const x = a[key], y = b[key];
+    if (x === null || y === null) return (x === null) - (y === null);   // blanks last
+    return dir * (typeof x === 'number' ? x - y : x.localeCompare(y, undefined, { numeric: true }));
+  });
+  for (const th of $('head').children) {
+    const on = th.dataset.key === key;
+    on ? th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
+    th.querySelector('span').textContent = on ? (dir > 0 ? ' ↑' : ' ↓') : '';
+  }
+  $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, , type]) => {
+    if (k === 'tester') return el('td', {}, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
+    if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
+    if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
+    return el('td', {}, t[k]);
+  }))));
+  if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
+}
+
+const slot = t => { const i = colored.indexOf(t.caliber); return i < 0 ? 3 : i; };
+
+function mark(i, x, y) {   // shape as well as color, so color is never the only cue
+  const d = [
+    'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z',
+    'M-5.5-5.5h11v11h-11Z',
+    'M0-7L7 5.5H-7Z',
+    'M0-7L7 0L0 7L-7 0Z',
+  ][i];
+  return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y})` });
+}
+
+function renderGraph() {
+  const points = shown.filter(t => t.ear_score !== null && t.muzzle_score !== null);
+  const missing = shown.length - points.length;
+  $('unplotted').textContent = missing
+    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because ear or muzzle results are missing.` : '';
+
+  const names = [...colored];
+  if (tests.some(t => slot(t) === 3)) names.push('Other');
+  $('legend').replaceChildren(...names.map((n, i) => {
+    const key = svg('svg', { width: 16, height: 16, viewBox: '-8 -8 16 16', 'aria-hidden': 'true' });
+    key.append(mark(i, 0, 0));
+    return el('li', {}, key, n);
+  }));
+
+  hideTip();
+  $('plot').querySelector('svg')?.remove();
+  const W = $('plot').clientWidth, H = Math.max(340, Math.min(560, W * 0.6));
+  const m = { l: 52, r: 20, t: 20, b: 48 };
+  const x = v => m.l + (v / axisMax) * (W - m.l - m.r);
+  const y = v => H - m.b - (v / axisMax) * (H - m.t - m.b);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': 'Ear score against muzzle score' });
+  for (let v = 0; v <= axisMax; v += 10) {
+    const cls = v ? 'grid' : 'axis';
+    s.append(
+      svg('line', { x1: x(v), x2: x(v), y1: y(0), y2: y(axisMax), class: cls }),
+      svg('line', { x1: x(0), x2: x(axisMax), y1: y(v), y2: y(v), class: cls }),
+      svg('text', { x: x(v), y: H - m.b + 18, 'text-anchor': 'middle' }, v),
+      svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
+  }
+  s.append(
+    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Ear score (higher is better)'),
+    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, 'No tests to plot for these filters.'));
+
+  marks = points.map(t => {
+    const p = { t, x: x(t.ear_score), y: y(t.muzzle_score) };
+    p.node = mark(slot(t), p.x, p.y);
+    p.node.setAttribute('tabindex', 0);
+    p.node.setAttribute('role', 'img');
+    p.node.setAttribute('aria-label', `${t.suppressor}, ${t.caliber}, ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`);
+    p.node.addEventListener('focus', () => showTip(p));
+    p.node.addEventListener('blur', hideTip);
+    s.append(p.node);
+    return p;
+  });
+  const track = e => {
+    const box = s.getBoundingClientRect();
+    const dist = p => Math.hypot(p.x - (e.clientX - box.left), p.y - (e.clientY - box.top));
+    const near = marks.reduce((a, b) => (a && dist(a) <= dist(b) ? a : b), null);
+    near && dist(near) < 24 ? showTip(near) : hideTip();
+  };
+  s.addEventListener('pointermove', track);
+  s.addEventListener('pointerdown', track);
+  s.addEventListener('pointerleave', hideTip);
+  $('plot').prepend(s);
+}
+
+function showTip(p) {
+  hideTip();
+  const same = marks.filter(o => Math.hypot(o.x - p.x, o.y - p.y) < 3);   // overlapping points
+  same.forEach(o => o.node.classList.add('on'));
+  const items = same.slice(0, 5).map(({ t }) => el('div', {},
+    el('strong', {}, t.suppressor),
+    el('span', {}, `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}`),
+    el('span', {}, `${t.caliber}, ${t.tester}, ${t.test_date}`)));
+  if (same.length > 5) items.push(el('div', {}, `and ${same.length - 5} more here`));
+  const tip = $('tip');
+  tip.replaceChildren(...items);
+  tip.hidden = false;
+  const W = $('plot').clientWidth;
+  const left = p.x + 14 + tip.offsetWidth > W ? p.x - 14 - tip.offsetWidth : p.x + 14;
+  tip.style.left = `${Math.max(4, left)}px`;
+  tip.style.top = `${Math.max(4, Math.min(p.y - tip.offsetHeight / 2, $('plot').clientHeight - tip.offsetHeight - 4))}px`;
+}
+function hideTip() {
+  $('tip').hidden = true;
+  marks.forEach(o => o.node.classList.remove('on'));
+}
+
+function setup() {
+  const count = {};
+  for (const t of tests) count[t.caliber] = (count[t.caliber] ?? 0) + 1;
+  const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+  colored = Object.keys(count).sort((a, b) => count[b] - count[a] || byName(a, b)).slice(0, 3);
+  // Based on all tests, not the filtered ones, so filtering never moves a point.
+  const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
+  axisMax = Math.min(100, Math.floor(best / 10) * 10 + 10);
+
+  for (const key of ['caliber', 'tester']) {
+    const values = [...new Set(tests.map(t => t[key]))].sort(byName);
+    filters.elements[key].append(...values.map(v => new Option(v, v)));
+  }
+  $('head').append(...COLS.map(([key, label, type]) => {
+    const button = el('button', { type: 'button' }, label, el('span', { ariaHidden: 'true' }));
+    button.onclick = () => {
+      sort = { key, dir: sort.key === key ? -sort.dir : type === 'score' || key === 'test_date' ? -1 : 1 };
+      renderTable();
+    };
+    const th = el('th', { scope: 'col', className: type ? 'num' : '' }, button);
+    th.dataset.key = key;
+    return th;
+  }));
+  $('example-note').hidden = !tests.some(t => t.suppressor.startsWith('EXAMPLE'));
+
+  filters.addEventListener('input', applyFilters);
+  filters.addEventListener('reset', () => setTimeout(applyFilters));
+  filters.addEventListener('submit', e => e.preventDefault());
+  $('show-table').onclick = () => { location.hash = 'table'; };
+  $('show-graph').onclick = () => { location.hash = 'graph'; };
+  addEventListener('hashchange', render);
+  addEventListener('resize', () => { if (location.hash === '#graph') renderGraph(); });
+  applyFilters();
+}
+
+function showErrors(title, list = []) {
+  $('errors').replaceChildren(el('p', {}, el('strong', {}, title)), ...list.map(e => el('p', {}, e)));
+  $('errors').hidden = false;
+}
+
+$('equation').textContent = score.toString();
+try {
+  const res = await fetch('data/tests.csv', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`data/tests.csv returned ${res.status}`);
+  const { rows, errors } = loadTests(await res.text());
+  tests = rows;
+  if (errors.length) showErrors('Some rows in data/tests.csv were skipped:', errors);
+  setup();
+} catch (e) {
+  showErrors('The test data could not be loaded.', [e.message]);
+}

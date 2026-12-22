@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HushIndex</title>
+<meta name="description" content="Suppressor hazard scores calculated from AHAAH results at the ear and muzzle.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>HushIndex</h1>
+  <p>Suppressor scores from AHAAH results at the shooter’s ear and at the muzzle. Scores run from 0 to 100, and higher means less modeled hearing hazard.</p>
+</header>
+<main>
+  <p id="example-note" class="note" hidden><strong>Example data.</strong> Rows starting with “EXAMPLE” are made up to show how the page works.</p>
+  <div id="errors" class="note" role="alert" hidden></div>
+
+  <form id="filters" aria-label="Filters">
+    <label>Search <input type="search" name="q" placeholder="Suppressor or tester"></label>
+    <label>Caliber <select name="caliber"><option value="">All</option></select></label>
+    <label>Tester <select name="tester"><option value="">All</option></select></label>
+    <label>Tested from <input type="date" name="from"></label>
+    <label>Tested to <input type="date" name="to"></label>
+    <label>Min ear score <input type="number" name="ear" min="0" max="100" step="any"></label>
+    <label>Min muzzle score <input type="number" name="muzzle" min="0" max="100" step="any"></label>
+    <button type="reset">Clear filters</button>
+  </form>
+
+  <div class="bar">
+    <div class="switch" role="group" aria-label="View">
+      <button type="button" id="show-table" aria-pressed="true">Table</button>
+      <button type="button" id="show-graph" aria-pressed="false">Graph</button>
+    </div>
+    <p id="count" aria-live="polite"></p>
+  </div>
+
+  <section id="table-view" aria-label="Table">
+    <div class="scroll">
+      <table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table>
+    </div>
+    <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower is better.</p>
+  </section>
+  <section id="graph-view" aria-label="Graph" hidden>
+    <ul id="legend" aria-label="Caliber"></ul>
+    <div id="plot"><div id="tip" role="status" hidden></div></div>
+    <p id="unplotted" class="hint"></p>
+  </section>
+
+  <details>
+    <summary>How scores are calculated</summary>
+    <p>The same equation is applied to the ear results and to the muzzle results. This is the code running on this page:</p>
+    <pre id="equation"></pre>
+  </details>
+</main>
+<footer>Scores compare modeled hazard between tests. They do not mean a setup is safe without hearing protection. Host, ammo and test conditions affect results, so check the linked test.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

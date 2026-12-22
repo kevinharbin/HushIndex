@@ -115,7 +115,7 @@ function renderGraph() {
   const m = { l: 52, r: 20, t: 20, b: 48 };
   const x = v => m.l + (v / axisMax) * (W - m.l - m.r);
   const y = v => H - m.b - (v / axisMax) * (H - m.t - m.b);
-  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': 'Ear score against muzzle score' });
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': 'Ear score (vertical) against muzzle score (horizontal)' });
   for (let v = 0; v <= axisMax; v += 10) {
     const cls = v ? 'grid' : 'axis';
     s.append(
@@ -125,12 +125,12 @@ function renderGraph() {
       svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
   }
   s.append(
-    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Ear score (higher is better)'),
-    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'));
+    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'),
+    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher is better)'));
   if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores yet.' : 'No tests match these filters.'));
 
   marks = points.map(t => {
-    const p = { t, x: x(t.ear_score ?? t.muzzle_score), y: y(t.muzzle_score ?? t.ear_score) };
+    const p = { t, x: x(t.muzzle_score ?? t.ear_score), y: y(t.ear_score ?? t.muzzle_score) };
     p.node = mark(slot(t), p.x, p.y);
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');

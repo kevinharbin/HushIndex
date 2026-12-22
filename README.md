@@ -70,3 +70,5 @@ python3 -m http.server
 ## Publish
 
 In the repository's Settings, open Pages, choose "Deploy from a branch", then `main` and `/ (root)`. There is no build step.
+
+Names follow TBAC's spelling, except where the same maker or model was spelled more than one way and has been corrected here.

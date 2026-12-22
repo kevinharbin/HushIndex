@@ -48,13 +48,15 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 
 ## Change the equation
 
-The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, and every score is recalculated the next time the page loads. The current one, as a spreadsheet formula with `A2` = unwarned and `B2` = warned:
+The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, and every score is recalculated the next time the page loads. The current one, as a spreadsheet formula with `B2` = warned:
 
 ```excel
-=MAX(0, MIN(100, 25 * LOG10(IF(A2>=200, 200/A2, 1 + (200 - A2)/B2))))
+=MAX(0, MIN(100, 10 * LN(500/B2) - 10))
 ```
 
-This takes one unwarned shot followed by warned shots, counts how many fit within 200 units, and puts that count on a log scale. An unwarned result of 200 or more always scores 0.
+This counts how many shots fit within 500 AHU, the AHAAH limit for occasional exposure, and puts that count on a log scale. About 3 shots scores 0 and about 60,000 scores 100. Unwarned results are recorded but don't affect the score.
+
+It is meant to give results similar to the PEW Science Suppression Rating, whose exact calculation isn't public. It uses what PEW Science does publish: [warned AHAAH results and the 500 limit for occasional exposure](https://pewscience.com/silencer-sound-standard-hearing-effects), and [the rating scale](https://pewscience.com/silencer-sound-standard-suppression-rating), a straight line against the logarithm of the shot count. For 36 pairs of tests of the same, or nearly the same, suppressor, the scores differ from PEW Science's by 4 points on average. HushIndex is not affiliated with PEW Science.
 
 If you change the equation, update the spreadsheet version here and in the comment in `formula.js`.
 

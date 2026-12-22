@@ -94,6 +94,23 @@
   </ol>
   <p>The five shots are then averaged for each microphone, and the two muzzle microphones are averaged together. HushIndex calculates the score from those averages with <a href="./#how-scores">its own equation</a>.</p>
 
+  <h2 id="score">From AHU to a score</h2>
+  <p>The score starts with a shot count: 500 divided by the warned AHU. AHAAH’s limit is 500 AHU in 24 hours for occasional exposure, meaning no more than once a week. The score is then 10 × ln(shots) − 10, kept between 0 and 100.</p>
+  <p>The aim is results similar to the PEW Science Suppression Rating. Its exact calculation isn’t public, but PEW Science says that its primary data uses <a href="https://pewscience.com/silencer-sound-standard-hearing-effects">warned AHAAH results</a> and that its shot counts assume occasional exposure, where the AHAAH limit is 500. Its <a href="https://pewscience.com/silencer-sound-standard-suppression-rating">rating scale</a> is a straight line against the logarithm of the shot count. Nothing was adjusted to make the scores fit.</p>
+  <p>To check it, 36 Silencer Summit tests were compared with PEW Science tests of the same, or nearly the same, suppressor on a similar gun:</p>
+  <div class="scroll">
+    <table class="plain">
+      <caption>Average difference from the PEW Science rating, in points. A plus sign means HushIndex scores higher.</caption>
+      <thead><tr><th scope="col">Ammo</th><th scope="col" class="num">Tests</th><th scope="col" class="num">Ear</th><th scope="col" class="num">Muzzle</th></tr></thead>
+      <tbody>
+        <tr><td>.308 Win, 20 in bolt action</td><td class="num">24</td><td class="num">+2.3</td><td class="num">+1.4</td></tr>
+        <tr><td>5.56 NATO, 16 in (PEW 14.5 in)</td><td class="num">8</td><td class="num">−3.9</td><td class="num">−4.8</td></tr>
+        <tr><td>9mm pistol</td><td class="num">4</td><td class="num">+10.7</td><td class="num">+5.9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ignoring direction, a single score differs by 4 points on average, and by up to 13. The labs use different guns, ammo and surroundings, so some difference is expected. HushIndex is not affiliated with PEW Science, and its scores are not PEW Science ratings.</p>
+
   <h2>The program and how it was checked</h2>
   <p>The program is <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH version 2.1</a>, the Army Research Laboratory release for MIL-STD-1474E. It is unmodified and runs on Linux through Wine, with a script working its menus. The release includes a sample recording with saved results of 391.0 warned and 2,237 unwarned, and this setup gives the same numbers.</p>
   <p>As a check that each recording is matched to the right test, its peak level was compared with the one TBAC publishes. Of 93 microphone averages, 83 agree within 0.5 dB, and half within 0.1 dB. The largest gaps are at the ear on the .300 BLK AR, where all three tests come out 1.6 to 2.5 dB above TBAC’s figure. The cause isn’t known. The muzzle readings in those three tests agree within 0.8 dB.</p>
@@ -101,7 +118,7 @@
   <ul>
     <li>The clip length is a choice. The standard only says to trim recordings to “a suitable length”, so results from other testers may not be directly comparable.</li>
     <li>HushIndex averages the shots. MIL-STD-1474E uses the worst shot instead.</li>
-    <li>Shots in the same test can differ a lot, so small gaps between scores may not mean much. In one test the five shots score from 60 to 80 at the ear.</li>
+    <li>Shots in the same test can differ a lot, so small gaps between scores may not mean much. In one test the five shots score from 55 to 73 at the ear.</li>
     <li>The 5.56 NATO bare muzzle test is a single shot. TBAC got only one valid recording and used it twice.</li>
     <li>AHAAH is a model. A better score does not mean a setup is safe without hearing protection.</li>
   </ul>

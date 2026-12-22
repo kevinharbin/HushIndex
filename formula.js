@@ -5,14 +5,15 @@
 // Called once per position (ear, then muzzle) with that position's average
 // AHAAH results. Must return a number from 0 to 100, higher = less hazard.
 //
-// Spreadsheet version (A2 = unwarned, B2 = warned):
-// =MAX(0, MIN(100, 25 * LOG10(IF(A2>=200, 200/A2, 1 + (200 - A2)/B2))))
+// It follows what PEW Science publishes about its Suppression Rating: warned
+// AHAAH results, a limit of 500 for occasional exposure, and a scale that is a
+// straight line against the logarithm of the number of shots. README.md has more.
+//
+// Spreadsheet version (B2 = warned):
+// =MAX(0, MIN(100, 10 * LN(500/B2) - 10))
 
 export function score(unwarned, warned) {
-  const LIMIT = 200;
-  const SCALE = 25;
-  const shots = unwarned >= LIMIT
-    ? LIMIT / unwarned
-    : 1 + (LIMIT - unwarned) / warned;
-  return Math.max(0, Math.min(100, SCALE * Math.log10(shots)));
+  const LIMIT = 500;                // most AHU in 24 hours, for occasional exposure
+  const shots = LIMIT / warned;     // shots before reaching the limit
+  return Math.max(0, Math.min(100, 10 * Math.log(shots) - 10));
 }

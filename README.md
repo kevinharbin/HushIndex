@@ -44,3 +44,33 @@ TBAC doesn't publish AHAAH results, so these rows have no scores yet. It does pu
 Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host "Allen Engineering 20 in bolt action". TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
 
 Names follow TBAC's spelling, except where the same maker or model was spelled more than one way and has been corrected here.
+
+## Change the equation
+
+The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, and every score is recalculated the next time the page loads. The current one, as a spreadsheet formula with `A2` = unwarned and `B2` = warned:
+
+```excel
+=MAX(0, MIN(100, 25 * LOG10(IF(A2>=200, 200/A2, 1 + (200 - A2)/B2))))
+```
+
+This takes one unwarned shot followed by warned shots, counts how many fit within 200 units, and puts that count on a log scale. An unwarned result of 200 or more always scores 0.
+
+If you change the equation, update the spreadsheet version here and in the comment in `formula.js`.
+
+## Run it locally
+
+Check the data and print the scores (needs Node.js, nothing to install):
+
+```bash
+npm run check
+```
+
+View the page at http://localhost:8000:
+
+```bash
+python3 -m http.server
+```
+
+## Publish
+
+In the repository's Settings, open Pages, choose "Deploy from a branch", then `main` and `/ (root)`. There is no build step.

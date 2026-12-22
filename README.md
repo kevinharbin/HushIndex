@@ -11,7 +11,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | Column | What goes in it |
 |---|---|
 | `suppressor` | Make and model |
-| `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB` |
+| `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB`. New ammo shows as "Other" on the graph until it is added to `AMMO` in `app.js` |
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |

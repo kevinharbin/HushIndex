@@ -12,12 +12,14 @@ const COLS = [
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
 ];
 
+// Each ammo's place here picks its color (style.css) and shape (mark) on the graph, so add new ones
+// at the end. Ammo that isn't listed is drawn as "Other".
+const AMMO = ['5.56 NATO', '.308 Win', '.300 BLK SUB', '.300 Win Mag', '9mm', '.22 LR'];
 const MULTI = ['ammo', 'host', 'tester'];   // filters that take several choices
 const WRAP = ['suppressor', 'host'];   // may take two lines
 
 let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };
-let colored = [];   // the three most-tested ammo types; the rest share "Other"
 let axisMax = 100;
 let marks = [];
 
@@ -107,16 +109,19 @@ function renderTable() {
   if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }
 
-const slot = t => { const i = colored.indexOf(t.ammo); return i < 0 ? 3 : i; };
+const slot = t => { const i = AMMO.indexOf(t.ammo); return i < 0 ? AMMO.length : i; };
 
-function mark(i, x, y) {   // shape as well as color, so color is never the only cue
+function mark(i, x, y, size = 1) {   // shape as well as color, so color is never the only cue
   const d = [
     'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z',
     'M-5.5-5.5h11v11h-11Z',
     'M0-7L7 5.5H-7Z',
     'M0-7L7 0L0 7L-7 0Z',
+    'M-2.4-7h4.8v4.6H7v4.8H2.4V7h-4.8V2.4H-7v-4.8h4.6Z',
+    'M0-8L2.2-2.8L7.8-2.4L3.5 1.2L4.8 6.7L0 3.8L-4.8 6.7L-3.5 1.2L-7.8-2.4L-2.2-2.8Z',
+    'M-3.5-6h7L7 0L3.5 6h-7L-7 0Z',
   ][i];
-  return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y})` });
+  return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y}) scale(${size})` });
 }
 
 function renderGraph() {
@@ -125,9 +130,9 @@ function renderGraph() {
   $('unplotted').textContent = missing
     ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because they have no AHAAH results.` : '';
 
-  const names = [...colored];
-  if (tests.some(t => slot(t) === 3)) names.push('Other');
-  $('legend').replaceChildren(...names.map((n, i) => {
+  const used = new Set(tests.map(slot));
+  $('legend').replaceChildren(...[...AMMO, 'Other'].map((n, i) => {
+    if (!used.has(i)) return '';
     const key = svg('svg', { width: 16, height: 16, viewBox: '-8 -8 16 16', 'aria-hidden': 'true' });
     key.append(mark(i, 0, 0));
     return el('li', {}, key, n);
@@ -158,7 +163,7 @@ function renderGraph() {
   const stars = [];   // drawn last, so other marks can't cover them
   marks = points.map(t => {
     const p = { t, x: x(t.muzzle_score ?? t.ear_score), y: y(t.ear_score ?? t.muzzle_score) };
-    p.node = mark(slot(t), p.x, p.y);
+    p.node = mark(slot(t), p.x, p.y, W < 600 ? 0.65 : 1);   // smaller on phones, where points crowd
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');
     p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ${scoreText(t)}`);
@@ -204,10 +209,7 @@ function hideTip() {
 }
 
 function setup() {
-  const count = {};
-  for (const t of tests) count[t.ammo] = (count[t.ammo] ?? 0) + 1;
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
-  colored = Object.keys(count).sort((a, b) => count[b] - count[a] || byName(a, b)).slice(0, 3);
   // Based on all tests, not the filtered ones, so filtering never moves a point.
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;

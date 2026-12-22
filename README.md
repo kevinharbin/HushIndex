@@ -2,7 +2,7 @@
 
 Suppressor scores calculated from AHAAH (Auditory Hazard Assessment Algorithm for Humans) results at the shooter's ear and at the muzzle. The page has a sortable table and a graph that share the same filters.
 
-Each test gets two scores from 0 to 100, one for the ear and one for the muzzle. Higher means less modeled hearing hazard. Scores compare tests; they do not mean a setup is safe without hearing protection. Read [how to use HushIndex](https://kevinharbin.github.io/HushIndex/how-to-use.html) before comparing tests from different guns, ammo or testers.
+Each test gets two scores from 0 to 100, one for the ear and one for the muzzle. Higher means less modeled hearing hazard. Scores compare tests; they do not mean a setup is safe without hearing protection. Read [how to use HushIndex](https://kevinharbin.github.io/HushIndex/how-to-use.html) for what affects a result and why to use caution when extrapolating from it.
 
 ## Add a test
 
@@ -65,7 +65,7 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 
 - Scores use the warned result and the 500 limit.
 - Scores are calculated when the page loads and never stored in the data.
-- There is no correction for host or ammo. Only compare tests with the same ammo, host and tester. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
+- There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
 
 The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html).
 

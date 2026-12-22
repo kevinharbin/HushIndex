@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use - HushIndex</title>
-<meta name="description" content="How to read HushIndex scores, which tests can be compared, and what the scores can't tell you.">
+<meta name="description" content="How to read HushIndex scores and test conditions, and what affects a result.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,39 +12,58 @@
 <header>
   <p class="nav"><a href="./">← All tests</a> · <a href="methodology.html">Methodology</a></p>
   <h1>How to use HushIndex</h1>
-  <p>HushIndex is best for comparing suppressors that were tested on the same gun, with the same ammo, by the same tester. Once those change, the scores may say more about the gun or the ammo than about the suppressor.</p>
+  <p>A score describes one combination: that suppressor, gun, ammo and place. A higher score means less modeled hazard, whichever tests you put side by side. Use caution when extrapolating from a test to anything it didn’t cover, including your own setup.</p>
 </header>
 <main>
   <h2>Read a score</h2>
-  <p>Each test has two scores from 0 to 100. Higher means less modeled hearing hazard.</p>
+  <p>Most tests have two scores from 0 to 100. Higher means less modeled hearing hazard.</p>
   <ul>
     <li><strong>Ear</strong> is measured where the shooter’s ear would be.</li>
     <li><strong>Muzzle</strong> is measured beside the muzzle, so it says more about people standing near the gun. For Silencer Summit tests the microphones are 1 meter to each side.</li>
   </ul>
   <p>Seven points is about half the hazard, or double it, anywhere on the scale. A 40 isn’t half the hazard of a 20: it is about one seventh.</p>
 
-  <h2>Set up a fair comparison</h2>
-  <ol>
-    <li>Choose one <strong>Host</strong> in the filters: the gun closest to yours.</li>
-    <li>Check that the ammo and load are the same for every test left. Choose one <strong>Ammo</strong> if they aren’t.</li>
-    <li>Choose tests from one tester. The 2024, 2025 and 2026 Silencer Summits are listed separately but were all run by Thunder Beast Arms (TBAC), so you can select all three.</li>
-    <li>Sort by the score that matters to you, or switch to the graph to see ear and muzzle together. Up and to the right means less modeled hazard.</li>
-  </ol>
+  <h2>Read the test conditions</h2>
+  <p>Before relying on any result, here or from any other source, find out how the test was done. The tester’s name in each row links to the original test. Look for:</p>
+  <ul>
+    <li><strong>Where it was shot.</strong> Indoors or outdoors, what the ground was, and how close the walls and roof were. Echoes add sound.</li>
+    <li><strong>Where the microphones were,</strong> and whether a person was behind the gun. A head near the microphone reflects and blocks sound.</li>
+    <li><strong>The gun and ammo.</strong> Barrel length, action, gas setting, and the exact load.</li>
+    <li><strong>How many shots,</strong> and whether the result is an average or the worst one. The first shot from a suppressor is often louder.</li>
+    <li><strong>The equipment and the processing.</strong> Sampling rate, and how much of each recording was used.</li>
+  </ul>
 
-  <h2>What you can compare</h2>
+  <h3>Silencer Summit tests: indoors, with a shortened recording</h3>
+  <p>Thunder Beast Arms (TBAC) tests indoors, so sound bounces back off the walls. To keep the building out of the result, HushIndex uses only the part of each recording up to about 25 milliseconds after the shot, before most of the wall echoes arrive. That has consequences:</p>
+  <ul>
+    <li>Anything after the cutoff isn’t counted, including any late sound from the gun itself.</li>
+    <li>The echo off the ground arrives sooner, so it is still in the result.</li>
+    <li>The cutoff changes the numbers, most of all for quiet suppressors. In one test, keeping 120 milliseconds instead gave about 12 times the warned AHU at the ear.</li>
+    <li>A test shot outdoors, or cut at a different point, can give a different result for the same suppressor, gun and ammo.</li>
+  </ul>
+  <p>The <a href="methodology.html">methodology</a> shows where the cut is made and what it changes.</p>
+
+  <h2>Compare tests</h2>
+  <p>You can compare any two scores. What takes care is deciding what caused the difference. The more things that changed between two tests, the less the gap tells you about the suppressor alone.</p>
   <div class="scroll">
     <table class="plain rules">
-      <thead><tr><th scope="col">What’s different</th><th scope="col">Compare scores?</th><th scope="col">Why</th></tr></thead>
+      <thead><tr><th scope="col">What’s different</th><th scope="col">What the gap in scores can come from</th></tr></thead>
       <tbody>
-        <tr><td>Only the suppressor</td><td><strong>Yes</strong></td><td>This is what the scores are for.</td></tr>
-        <tr><td>Silencer Summit year</td><td><strong>Yes, with care</strong></td><td>Same tester, guns and loads, but repeat tests still differ by a few points.</td></tr>
-        <tr><td>Host</td><td><strong>No</strong></td><td>The action, barrel length and gas system all change the sound, especially at the ear.</td></tr>
-        <tr><td>Ammo or load</td><td><strong>No</strong></td><td>Powder charge, bullet weight and speed change the sound. A subsonic load has no supersonic crack.</td></tr>
-        <tr><td>Tester</td><td><strong>No</strong></td><td>Microphones, their positions, the room and how recordings are trimmed can all differ.</td></tr>
-        <tr><td>Ear against muzzle</td><td><strong>No</strong></td><td>They are two different places. Compare ear with ear and muzzle with muzzle.</td></tr>
+        <tr><td>Only the suppressor</td><td>Mostly the suppressor, plus normal variation between shots and samples.</td></tr>
+        <tr><td>Silencer Summit year</td><td>The above, plus the day. Guns and loads are the same, but repeat tests still differ by a few points.</td></tr>
+        <tr><td>Host</td><td>The suppressor and the gun together. The action, barrel length and gas system all change the sound, especially at the ear.</td></tr>
+        <tr><td>Ammo or load</td><td>The suppressor and the ammo together. Powder charge, bullet weight and speed change the sound, and a subsonic load has no supersonic crack.</td></tr>
+        <tr><td>Tester</td><td>All of the above, plus the place, the microphones and the processing.</td></tr>
       </tbody>
     </table>
   </div>
+  <p>To see the suppressor’s part as clearly as possible:</p>
+  <ol>
+    <li>Choose one <strong>Host</strong> in the filters: the gun closest to yours.</li>
+    <li>Check that the ammo and load are the same for every test left. Choose one <strong>Ammo</strong> if they aren’t.</li>
+    <li>Choose tests from one tester. The 2024, 2025 and 2026 Silencer Summits are listed separately but were all run by TBAC, so you can select all three.</li>
+    <li>Sort by ear or muzzle score, or switch to the graph to see both. Up and to the right means less modeled hazard.</li>
+  </ol>
 
   <h3>The same suppressor on two guns</h3>
   <p>This is how much the gun and ammo matter. Each suppressor here was tested on both a 5.56 NATO AR-15 and a .308 Win bolt action. These examples run from the biggest changes to one of the smallest:</p>
@@ -64,10 +83,10 @@
       </tbody>
     </table>
   </div>
-  <p>Across 65 suppressors tested on both, the ear score is typically about 20 points higher on the bolt gun, and it was higher for 62 of them. The muzzle score is typically about 3 points lower. An AR lets gas out near the shooter’s face as the action cycles, while a bolt action stays closed. So a 50 on the bolt gun and a 25 on the AR don’t tell you which suppressor reduces sound more. The gun and ammo could be the whole difference.</p>
+  <p>Across 65 suppressors tested on both, the ear score is typically about 20 points higher on the bolt gun, and it was higher for 62 of them. The muzzle score is typically about 3 points lower. An AR lets gas out near the shooter’s face as the action cycles, while a bolt action stays closed. So if one suppressor scores 50 on the bolt gun and another scores 25 on the AR, the first combination has less modeled hazard. It doesn’t follow that the first suppressor would also score higher on the AR.</p>
 
   <h2>How big a difference matters</h2>
-  <p>Treat scores within about 5 points as a tie, and be careful with anything under 10.</p>
+  <p>A gap of less than about 5 points could easily be normal variation in the test. Be careful with anything under 10.</p>
   <ul>
     <li><strong>Repeat tests move.</strong> So far, 8 pairs of tests share the same suppressor name, gun and load. They typically differ by about 2 points at the ear and 2 at the muzzle, and by as much as 7.</li>
     <li><strong>Shots vary.</strong> Within a single five-shot test, the loudest and quietest shots are typically about 5 points apart at the ear, and sometimes more than 10. The score uses the average AHU of the shots.</li>
@@ -78,7 +97,7 @@
   <ul>
     <li><strong>Whether it’s safe.</strong> Wear hearing protection whatever the score. AHAAH is a model, and the scores don’t account for your hearing, how many shots you fire or how often you shoot.</li>
     <li><strong>What you’ll get on your gun.</strong> Barrel length, gas setting, buffer, mount and ammo can all change the result, and even the order suppressors rank in.</li>
-    <li><strong>What it’s like where you shoot.</strong> Silencer Summit tests are shot indoors from a stand with nobody behind the gun, and most of the echo is cut from the recording. A covered firing line, a hunting blind or a wall beside you adds sound that isn’t counted.</li>
+    <li><strong>What it’s like where you shoot.</strong> A covered firing line, a hunting blind or a wall beside you adds sound that the test didn’t include.</li>
     <li><strong>How it sounds.</strong> A score measures modeled hazard. It isn’t a decibel reading, and it doesn’t describe tone.</li>
     <li><strong>Which suppressor is better.</strong> Scores only cover sound, under the conditions tested. Size, weight, durability, gas in the face, recoil, flash, point-of-impact shift and price aren’t covered.</li>
   </ul>

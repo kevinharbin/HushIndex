@@ -164,6 +164,21 @@ function mark(i, x, y, size = 1) {   // shape as well as color, so color is neve
   return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y}) scale(${size})` });
 }
 
+// Grid lines for one axis. Both normally run from 0 to axisMax. A minimum score filter zooms its own
+// axis in, from the grid line below the minimum to the one above the highest score in the data.
+function axisTicks(name) {
+  const min = Number(filters.elements[name].value);
+  let from = 0, to = axisMax, step = 10;
+  if (min > 0) {
+    const best = Math.max(0, ...tests.map(t => t[`${name}_score`] ?? 0));
+    const span = best - min;
+    step = span > 40 ? 10 : span > 15 ? 5 : 2;
+    to = Math.min(100, Math.floor(best / step) * step + step);
+    from = Math.max(0, Math.min(to - 2 * step, Math.floor(min / step) * step));
+  }
+  return Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
+}
+
 function renderGraph() {
   const points = shown.filter(scored);
   const missing = shown.length - points.length;
@@ -184,17 +199,16 @@ function renderGraph() {
   $('plot').querySelector('svg')?.remove();
   const W = $('plot').clientWidth, H = Math.max(340, Math.min(560, W * 0.6));
   const m = { l: 52, r: 20, t: 20, b: 48 };
-  const x = v => m.l + (v / axisMax) * (W - m.l - m.r);
-  const y = v => H - m.b - (v / axisMax) * (H - m.t - m.b);
+  const xs = axisTicks('muzzle'), ys = axisTicks('ear');
+  const x = v => m.l + ((v - xs[0]) / (xs.at(-1) - xs[0])) * (W - m.l - m.r);
+  const y = v => H - m.b - ((v - ys[0]) / (ys.at(-1) - ys[0])) * (H - m.t - m.b);
   const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': 'Ear score (vertical) against muzzle score (horizontal)' });
-  for (let v = 0; v <= axisMax; v += 10) {
-    const cls = v ? 'grid' : 'axis';
-    s.append(
-      svg('line', { x1: x(v), x2: x(v), y1: y(0), y2: y(axisMax), class: cls }),
-      svg('line', { x1: x(0), x2: x(axisMax), y1: y(v), y2: y(v), class: cls }),
-      svg('text', { x: x(v), y: H - m.b + 18, 'text-anchor': 'middle' }, v),
-      svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
-  }
+  for (const v of xs) s.append(
+    svg('line', { x1: x(v), x2: x(v), y1: H - m.b, y2: m.t, class: v === xs[0] ? 'axis' : 'grid' }),
+    svg('text', { x: x(v), y: H - m.b + 18, 'text-anchor': 'middle' }, v));
+  for (const v of ys) s.append(
+    svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v === ys[0] ? 'axis' : 'grid' }),
+    svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
   s.append(
     svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
     svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
@@ -250,7 +264,7 @@ function hideTip() {
 
 function setup() {
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
-  // Based on all tests, not the filtered ones, so filtering never moves a point.
+  // Based on all tests, not the filtered ones. Only the minimum score filters change the axes (axisTicks).
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };

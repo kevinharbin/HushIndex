@@ -49,6 +49,8 @@ function applyFilters() {
     (!f.from || t.test_date >= f.from) &&
     (!f.to || t.test_date <= f.to) &&
     atLeast(t.ear_score, f.ear) && atLeast(t.muzzle_score, f.muzzle));
+  const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
+  $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
   $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
   render();
 }
@@ -56,14 +58,28 @@ function applyFilters() {
 function render() {
   const graph = location.hash === '#graph';
   $('table-view').hidden = graph;
+  $('sorter').hidden = graph;
   $('graph-view').hidden = !graph;
   $('show-table').setAttribute('aria-pressed', !graph);
   $('show-graph').setAttribute('aria-pressed', graph);
   graph ? renderGraph() : renderTable();
 }
 
+function cell(t, k, type) {
+  if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
+  if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
+  if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
+  return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
+}
+
+// Scores and dates start with the highest or newest; everything else starts from the lowest.
+const firstDir = key => (key.endsWith('_score') || key === 'test_date' ? -1 : 1);
+
 function renderTable() {
   const { key, dir } = sort;
+  $('sort-key').value = key;
+  $('sort-dir').textContent = dir > 0 ? '↑' : '↓';
+  $('sort-dir').ariaLabel = dir > 0 ? 'Lowest first. Switch to highest first' : 'Highest first. Switch to lowest first';
   const sorted = [...shown].sort((a, b) => {
     const x = a[key], y = b[key];
     if (x === null || y === null) return (x === null) - (y === null);   // blanks last
@@ -74,11 +90,12 @@ function renderTable() {
     on ? th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
     th.querySelector('span').textContent = on ? (dir > 0 ? '\u00a0↑' : '\u00a0↓') : '';
   }
-  $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, , type]) => {
-    if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
-    if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
-    if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
-    return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
+  $('body').replaceChildren(...sorted.map(t => el('tr', {}, ...COLS.map(([k, label, type]) => {
+    const td = cell(t, k, type);
+    td.dataset.key = k;
+    td.dataset.label = label;
+    td.classList.toggle('blank', t[k] === null || t[k] === '');
+    return td;
   }))));
   if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }
@@ -195,7 +212,7 @@ function setup() {
   $('head').append(...COLS.map(([key, label, type]) => {
     const button = el('button', { type: 'button' }, label, el('span', { ariaHidden: 'true' }));
     button.onclick = () => {
-      sort = { key, dir: sort.key === key ? -sort.dir : type === 'score' || key === 'test_date' ? -1 : 1 };
+      sort = { key, dir: sort.key === key ? -sort.dir : firstDir(key) };
       renderTable();
     };
     const th = el('th', { scope: 'col', className: type ? 'num' : '' }, button);
@@ -203,6 +220,13 @@ function setup() {
     return th;
   }));
 
+  $('sort-key').append(...COLS.map(([key, label]) => new Option(label, key)));
+  $('sort-key').onchange = e => { sort = { key: e.target.value, dir: firstDir(e.target.value) }; renderTable(); };
+  $('sort-dir').onclick = () => { sort = { ...sort, dir: -sort.dir }; renderTable(); };
+  $('more-filters').onclick = () => {
+    const open = filters.classList.toggle('open');
+    $('more-filters').setAttribute('aria-expanded', open);
+  };
   filters.addEventListener('input', applyFilters);
   filters.addEventListener('reset', () => setTimeout(applyFilters));
   filters.addEventListener('submit', e => e.preventDefault());

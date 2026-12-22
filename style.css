@@ -65,3 +65,40 @@ details { margin-top: 24px; }
 summary { cursor: pointer; }
 pre { overflow-x: auto; padding: 12px 14px; background: var(--surface); border: 1px solid var(--grid); border-radius: 6px; font-size: 13px; }
 footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-2); font-size: 13px; }
+
+/* Phones: each test becomes a card, with the scores at the top right. */
+.phone { display: none; }
+@media (max-width: 720px) {
+  body { padding: 16px 12px 32px; }
+  header p { margin-bottom: 14px; }
+  input, select, button { font-size: 16px; }   /* smaller text makes iPhones zoom in */
+  .phone { display: block; }
+  #filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #filters > * { min-width: 0; }
+  #filters input, #filters select { width: 100%; min-width: 0; }
+  #filters:not(.open) > :not(:first-child, #more-filters) { display: none; }
+  #filters button[type=reset] { grid-column: 1 / -1; }
+  #more-filters[aria-expanded=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+  .bar { margin: 14px 0 10px; }
+  #sorter { display: flex; align-items: center; gap: 8px; width: 100%; }
+  #sorter select { flex: 1; min-width: 0; }
+  #sorter button { width: 44px; padding: 0; }
+  .scroll { overflow: visible; }
+  thead { display: none; }
+  table, tbody { display: block; }
+  tbody tr { display: block; position: relative; min-height: 58px; padding: 9px 12px; border-bottom: 1px solid var(--grid); line-height: 1.4; }
+  tbody tr:last-child { border-bottom: 0; }
+  tbody tr:has(.score)::before { content: ""; float: right; width: 112px; height: 38px; }   /* text flows around the scores */
+  tbody td, tbody td.wrap { display: inline; padding: 0; border: 0; white-space: normal; color: var(--ink-2); font-size: 13px; line-height: 1.4; }
+  tbody td.suppressor { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+  tbody td.score { position: absolute; top: 9px; width: 50px; text-align: right; color: var(--ink); font-size: 17px; line-height: 1.2; }
+  td[data-key=ear_score] { right: 66px; }
+  td[data-key=muzzle_score] { right: 12px; }
+  td.score::before { display: block; color: var(--ink-2); font-size: 11px; font-weight: 400; }
+  td[data-key=ear_score]::before { content: "Ear"; }
+  td[data-key=muzzle_score]::before { content: "Muzzle"; }
+  tbody td[data-key=test_date] { white-space: nowrap; }
+  td.blank:not(.score) { display: none; }
+  td[data-key=load]::before, td[data-key=host]::before, td[data-key=test_date]::before, td[data-key=tester]::before { content: " · "; }
+  td[data-key$=warned]::before { content: " · " attr(data-label) " "; }
+}

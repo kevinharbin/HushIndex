@@ -1,6 +1,6 @@
 # HushIndex
 
-Suppressor scores calculated from AHAAH (Auditory Hazard Assessment Algorithm for Humans) results at the shooter's ear and at the muzzle. The page has a sortable table and a graph that share the same filters.
+Suppressor scores calculated from [AHAAH](https://arl.devcom.army.mil/resources/ahaah/) (Auditory Hazard Assessment Algorithm for Humans) results at the shooter's ear and at the muzzle. The page has a sortable table and a graph that share the same filters.
 
 Each test gets two scores from 0 to 100, one for the ear and one for the muzzle. Higher means less modeled hearing hazard. Scores compare tests; they do not mean a setup is safe without hearing protection. Read [how to use HushIndex](https://kevinharbin.github.io/HushIndex/how-to-use.html) for what affects a result and why to use caution when extrapolating from it.
 

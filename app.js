@@ -151,8 +151,8 @@ function renderGraph() {
       svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
   }
   s.append(
-    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher is better)'),
-    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher is better)'));
+    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
+    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
   if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores yet.' : 'No tests match these filters.'));
 
   const stars = [];   // drawn last, so other marks can't cover them

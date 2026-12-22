@@ -12,6 +12,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 |---|---|
 | `suppressor` | Make and model |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB` |
+| `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown |
 | `host` | The gun it was tested on, spelled the same way as existing rows |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
 | `tester` | Name of the tester |
@@ -19,7 +20,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 
-Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma. Bullet weight, load and other conditions belong in the linked test.
+Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma. Other conditions belong in the linked test.
 
 Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
 
@@ -29,9 +30,9 @@ The Silencer Summit rows come from the 2024, 2025 and 2026 SILENCER SUMMIT, publ
 
 TBAC doesn't publish AHAAH results, so these rows have no scores yet. It does publish recordings of every shot, linked from each year's page, which could be run through AHAAH.
 
-`ammo` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
+`ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 
-| TBAC code | `ammo` | `host` | Load | Tests from |
+| TBAC code | `ammo` | `host` | `load` | Tests from |
 |---|---|---|---|---|
 | `.22LR-PS` | .22 LR | Sig P322 pistol | CCI Standard Velocity | 2025, 2026 |
 | `5.56-16AR` | 5.56 NATO | Daniel Defense 16 in AR-15 | LC M193 55gr | 2024, 2025, 2026 |

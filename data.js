@@ -1,7 +1,7 @@
 // Reads and checks data/tests.csv. Used by the page and by scripts/check.js.
 import { score } from './formula.js';
 
-export const COLUMNS = ['suppressor', 'ammo', 'host', 'test_date', 'tester', 'test_url',
+export const COLUMNS = ['suppressor', 'ammo', 'load', 'host', 'test_date', 'tester', 'test_url',
   'ear_unwarned', 'ear_warned', 'muzzle_unwarned', 'muzzle_warned'];
 
 export function parseCsv(text) {

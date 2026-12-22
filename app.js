@@ -6,8 +6,8 @@ const filters = $('filters');
 const fmt = s => (s === null ? '–' : s.toFixed(1));
 
 const COLS = [
-  ['suppressor', 'Suppressor'], ['ammo', 'Ammo'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
-  ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
+  ['suppressor', 'Suppressor'], ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
+  ['ammo', 'Ammo'], ['load', 'Load'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
   ['ear_unwarned', 'Ear unwarned', 'ahu'], ['ear_warned', 'Ear warned', 'ahu'],
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
 ];
@@ -40,7 +40,7 @@ function applyFilters() {
   const q = f.q.trim().toLowerCase();
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
   shown = tests.filter(t =>
-    (!q || `${t.suppressor} ${t.host} ${t.tester}`.toLowerCase().includes(q)) &&
+    (!q || `${t.suppressor} ${t.load} ${t.host} ${t.tester}`.toLowerCase().includes(q)) &&
     (!f.ammo || t.ammo === f.ammo) &&
     (!f.host || t.host === f.host) &&
     (!f.tester || t.tester === f.tester) &&
@@ -76,7 +76,7 @@ function renderTable() {
     if (k === 'tester') return el('td', {}, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
     if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
     if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
-    return el('td', {}, t[k]);
+    return el('td', {}, t[k] || '–');
   }))));
   if (!sorted.length) $('body').append(el('tr', {}, el('td', { colSpan: COLS.length }, 'No tests match these filters.')));
 }
@@ -160,7 +160,7 @@ function showTip(p) {
   const items = same.slice(0, 5).map(({ t }) => el('div', {},
     el('strong', {}, t.suppressor),
     el('span', {}, scoreText(t)),
-    el('span', {}, `${t.ammo}, ${t.host}`), el('span', {}, `${t.tester}, ${t.test_date}`)));
+    el('span', {}, [t.ammo, t.load, t.host].filter(Boolean).join(', ')), el('span', {}, `${t.tester}, ${t.test_date}`)));
   if (same.length > 5) items.push(el('div', {}, `and ${same.length - 5} more here`));
   const tip = $('tip');
   tip.replaceChildren(...items);

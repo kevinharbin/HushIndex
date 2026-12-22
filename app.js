@@ -123,7 +123,7 @@ function renderGraph() {
   const points = shown.filter(scored);
   const missing = shown.length - points.length;
   $('unplotted').textContent = missing
-    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because they have no AHAAH results yet.` : '';
+    ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because they have no AHAAH results.` : '';
 
   const names = [...colored];
   if (tests.some(t => slot(t) === 3)) names.push('Other');
@@ -153,7 +153,7 @@ function renderGraph() {
   s.append(
     svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
     svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
-  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores yet.' : 'No tests match these filters.'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores.' : 'No tests match these filters.'));
 
   const stars = [];   // drawn last, so other marks can't cover them
   marks = points.map(t => {

@@ -218,10 +218,16 @@ function setup() {
       renderTable();
     };
     const th = el('th', { scope: 'col', className: type ? 'num' : '' }, button);
+    if (type === 'score') {
+      const note = el('a', { href: '#how-scores', className: 'ref', title: 'How scores are calculated', ariaLabel: 'Note 1: how scores are calculated' }, '1');
+      note.onclick = () => { $('how-scores').open = true; };
+      th.replaceChildren(el('div', { className: 'noted' }, button, note));
+    }
     th.dataset.key = key;
     return th;
   }));
 
+  if (location.hash === '#how-scores') $('how-scores').open = true;
   $('sort-key').append(...COLS.map(([key, label]) => new Option(label, key)));
   $('sort-key').onchange = e => { sort = { key: e.target.value, dir: firstDir(e.target.value) }; renderTable(); };
   $('sort-dir').onclick = () => { sort = { ...sort, dir: -sort.dir }; renderTable(); };

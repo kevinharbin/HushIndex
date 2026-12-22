@@ -12,6 +12,7 @@ const COLS = [
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
 ];
 
+const MULTI = ['ammo', 'host', 'tester'];   // filters that take several choices
 const WRAP = ['suppressor', 'host'];   // may take two lines
 
 let tests = [], shown = [];
@@ -38,17 +39,21 @@ const oneSided = t => scored(t) && (t.ear_score === null || t.muzzle_score === n
 const scoreText = t => `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}${oneSided(t) ? '*' : ''}`;
 
 function applyFilters() {
-  const f = Object.fromEntries(new FormData(filters));
-  const q = f.q.trim().toLowerCase();
+  const data = new FormData(filters);
+  const f = Object.fromEntries(data);
+  const picked = Object.fromEntries(MULTI.map(k => [k, data.getAll(k)]));
+  const q = f.q.trim().toLowerCase().replace(/[“”″]/g, '"');   // phones type curly quotes
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
   shown = tests.filter(t =>
     (!q || `${t.suppressor} ${t.load} ${t.host} ${t.tester}`.toLowerCase().includes(q)) &&
-    (!f.ammo || t.ammo === f.ammo) &&
-    (!f.host || t.host === f.host) &&
-    (!f.tester || t.tester === f.tester) &&
+    MULTI.every(k => !picked[k].length || picked[k].includes(t[k])) &&
     (!f.from || t.test_date >= f.from) &&
     (!f.to || t.test_date <= f.to) &&
     atLeast(t.ear_score, f.ear) && atLeast(t.muzzle_score, f.muzzle));
+  for (const k of MULTI) {
+    const n = picked[k].length;
+    filters.querySelector(`[data-key=${k}] b`).textContent = n > 1 ? `${n} selected` : picked[k][0] ?? 'All';
+  }
   const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
   $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
@@ -209,10 +214,23 @@ function setup() {
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
   $('unscored-note').hidden = tests.every(scored);
 
-  for (const key of ['ammo', 'host', 'tester']) {
+  const menus = [...filters.querySelectorAll('.multi')];
+  for (const menu of menus) {
+    const { key } = menu.dataset;
     const values = [...new Set(tests.map(t => t[key]))].sort(byName);
-    filters.elements[key].append(...values.map(v => new Option(v, v)));
+    menu.querySelector('.options').append(...values.map(value =>
+      el('label', {}, el('input', { type: 'checkbox', name: key, value }), value)));
+    menu.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
   }
+  // On phones an open menu pushes the page down, so closing it here would move what's being tapped.
+  const phone = matchMedia('(max-width: 720px)');
+  const closeMenus = e => menus.forEach(menu => { if (!phone.matches && !menu.contains(e.target)) menu.open = false; });
+  addEventListener('pointerdown', closeMenus);
+  addEventListener('focusin', closeMenus);
   $('head').append(...COLS.map(([key, label, type]) => {
     const button = el('button', { type: 'button' }, label, el('span', { ariaHidden: 'true' }));
     button.onclick = () => {

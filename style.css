@@ -72,6 +72,18 @@ summary sup { font-size: 11px; line-height: 0; }
 pre { overflow-x: auto; padding: 12px 14px; background: var(--surface); border: 1px solid var(--grid); border-radius: 6px; font-size: 13px; }
 footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-2); font-size: 13px; }
 
+/* Filters that take several choices */
+.multi { position: relative; margin: 0; }
+.multi summary { display: grid; gap: 4px; list-style: none; font-size: 13px; color: var(--ink-2); }
+.multi summary::-webkit-details-marker { display: none; }
+.multi b { display: block; position: relative; width: 170px; height: 38px; padding: 0 30px 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 400; line-height: 36px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; }
+.multi[data-key=host] b, .multi[data-key=tester] b { width: 230px; }
+.multi b::after { content: ""; position: absolute; right: 13px; top: 13px; width: 7px; height: 7px; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.multi .options { position: absolute; z-index: 2; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 340px; overflow-y: auto; padding: 6px; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+.multi label { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 4px; font-size: 15px; white-space: nowrap; color: var(--ink); cursor: pointer; }
+.multi label:hover { background: var(--grid); }
+.multi input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--s1); }
+
 /* Phones: each test becomes a card, with the scores at the top right. */
 .phone { display: none; }
 @media (max-width: 720px) {
@@ -83,6 +95,12 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
   #filters > * { min-width: 0; }
   #filters input, #filters select { width: 100%; min-width: 0; }
   #filters:not(.open) > :not(:first-child, #more-filters) { display: none; }
+  #filters .multi input { width: 20px; }
+  .multi input { height: 20px; }
+  .multi b, .multi[data-key] b { width: 100%; font-size: 16px; }
+  .multi[open] { grid-column: 1 / -1; }
+  .multi .options { position: static; margin-top: 4px; max-height: none; box-shadow: none; }
+  .multi label { padding: 9px 6px; white-space: normal; }
   #filters button[type=reset] { grid-column: 1 / -1; }
   #more-filters[aria-expanded=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
   .bar { margin: 14px 0 10px; }

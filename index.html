@@ -20,9 +20,9 @@
   <form id="filters" aria-label="Filters">
     <label>Search <input type="search" name="q" placeholder="Name, load, host"></label>
     <button type="button" id="more-filters" class="phone" aria-expanded="false">Filters</button>
-    <label>Ammo <select name="ammo"><option value="">All</option></select></label>
-    <label>Host <select name="host"><option value="">All</option></select></label>
-    <label>Tester <select name="tester"><option value="">All</option></select></label>
+    <details class="multi" data-key="ammo"><summary><span>Ammo</span> <b>All</b></summary><div class="options" role="group" aria-label="Ammo"></div></details>
+    <details class="multi" data-key="host"><summary><span>Host</span> <b>All</b></summary><div class="options" role="group" aria-label="Host"></div></details>
+    <details class="multi" data-key="tester"><summary><span>Tester</span> <b>All</b></summary><div class="options" role="group" aria-label="Tester"></div></details>
     <label>Tested from <input type="date" name="from"></label>
     <label>Tested to <input type="date" name="to"></label>
     <label>Min ear score <input type="number" name="ear" min="0" max="100" step="any"></label>

@@ -13,14 +13,14 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | `suppressor` | Make and model |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB` |
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
-| `host` | The gun it was tested on, spelled the same way as existing rows |
+| `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
 | `tester` | Name of the tester |
 | `test_url` | Link to the test |
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 
-Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma. Other conditions belong in the linked test.
+Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma or an inch mark, and write the inch mark twice: `"AI-AX 20"" bolt action"`. Spreadsheet programs do this for you. Other conditions belong in the linked test.
 
 Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
 
@@ -35,14 +35,14 @@ TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's record
 | TBAC code | `ammo` | `host` | `load` | Tests from |
 |---|---|---|---|---|
 | `.22LR-PS` | .22 LR | Sig P322 pistol | CCI Standard Velocity | 2025, 2026 |
-| `5.56-16AR` | 5.56 NATO | Daniel Defense 16 in AR-15 | LC M193 55gr | 2024, 2025, 2026 |
-| `.300BO-16AR-SUB` | .300 BLK SUB | Daniel Defense 16 in .300 BLK AR | Ammo Inc Stelth 220gr subsonic | 2024 |
-| `.300BO-16BA` | .300 BLK SUB | 16 in .300 BLK bolt action | Ammo Inc Stelth 220gr subsonic | 2025, 2026 |
-| `.300WM-BA` | .300 Win Mag | Savage 110 26 in bolt action | Federal 150gr Soft Point | 2025, 2026 |
-| `.308-20BA` | .308 Win | AI-AX 20 in bolt action | M118LR | 2024, 2025, 2026 |
+| `5.56-16AR` | 5.56 NATO | Daniel Defense 16" AR-15 | LC M193 55gr | 2024, 2025, 2026 |
+| `.300BO-16AR-SUB` | .300 BLK SUB | Daniel Defense 16" .300 BLK AR | Ammo Inc Stelth 220gr subsonic | 2024 |
+| `.300BO-16BA` | .300 BLK SUB | 16" .300 BLK bolt action | Ammo Inc Stelth 220gr subsonic | 2025, 2026 |
+| `.300WM-BA` | .300 Win Mag | Savage 110 26" bolt action | Federal 150gr Soft Point | 2025, 2026 |
+| `.308-20BA` | .308 Win | AI-AX 20" bolt action | M118LR | 2024, 2025, 2026 |
 | `9mm-PS` | 9mm | Canik METE SFX pistol | Ammo Inc Stelth 165gr | 2024, 2025, 2026 |
 
-Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host "Allen Engineering 20 in bolt action". TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
+Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host `Allen Engineering 20" bolt action`. TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
 
 Names follow TBAC's spelling, except where the same maker or model was spelled more than one way and has been corrected here.
 

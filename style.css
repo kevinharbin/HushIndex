@@ -88,6 +88,26 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
 
 /* Phones: each test becomes a card, with the scores at the top right. */
 #mixed { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.zoom { position: absolute; }
+.zoom.ear { width: 24px; }
+.zoom.muzzle { height: 24px; }
+.zoom::before { content: ""; position: absolute; border-radius: 3px; background: var(--grid); }
+.zoom.ear::before { left: 10px; width: 4px; height: 100%; }
+.zoom.muzzle::before { top: 10px; height: 4px; width: 100%; }
+.zoom .span { position: absolute; touch-action: none; cursor: grab; }
+.zoom .span::before { content: ""; position: absolute; border-radius: 3px; background: var(--ink-2); }
+.zoom.ear .span { width: 100%; }
+.zoom.muzzle .span { height: 100%; }
+.zoom.ear .span::before { left: 10px; width: 4px; height: 100%; }
+.zoom.muzzle .span::before { top: 10px; height: 4px; width: 100%; }
+.grip { position: absolute; width: 32px; height: 32px; touch-action: none; cursor: ew-resize; outline: none; }   /* bigger than it looks, for thumbs */
+.zoom.muzzle .grip { top: -4px; margin-left: -16px; }
+.zoom.ear .grip { left: -4px; margin-bottom: -16px; cursor: ns-resize; }
+.grip::before { content: ""; position: absolute; inset: 8px; border: 2px solid var(--ink); border-radius: 50%; background: var(--surface); }
+.grip:hover::before { background: var(--grid); }
+.grip:focus-visible::before { outline: 2px solid var(--s1); outline-offset: 2px; }
+#zoomed { display: flex; align-items: center; gap: 12px; }
+#reset-zoom { flex: none; }
 .phone { display: none; }
 @media (max-width: 720px) {
   body { padding: 16px 12px 32px; }

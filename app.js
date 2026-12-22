@@ -21,6 +21,7 @@ const WRAP = ['suppressor', 'host'];   // may take two lines
 let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };   // same as DEFAULT_SORT
 let axisMax = 100;
+let zoom = { muzzle: null, ear: null };   // [lowest, highest] score on that graph axis, or null for all of it
 let marks = [];
 
 function el(tag, props = {}, ...children) {
@@ -48,13 +49,14 @@ function viewUrl() {
     p.set('sort', sort.key);
     p.set('order', sort.dir > 0 ? 'asc' : 'desc');
   }
+  for (const k in zoom) if (zoom[k]) p.set(`${k}_range`, zoom[k].join('-'));
   const url = new URL(location);
   url.search = p;
   return url.href;
 }
 let saving;
 function saveView() {
-  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered or sorted
+  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered, sorted or zoomed
   // short wait, because browsers limit how often the address can change
   clearTimeout(saving);
   saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
@@ -65,6 +67,10 @@ function openView() {
   for (const field of filters.querySelectorAll('input')) {
     if (field.type === 'checkbox') field.checked = p.getAll(field.name).includes(field.value);
     else field.value = p.get(field.name) ?? '';
+  }
+  for (const k in zoom) {
+    const [, lo, hi] = /^(\d+)-(\d+)$/.exec(p.get(`${k}_range`)) ?? [];
+    if (lo !== undefined && hi - lo >= MIN_SPAN && hi <= axisMax) setZoom(k, Number(lo), Number(hi));
   }
   const key = p.get('sort');
   if (COLS.some(([k]) => k === key)) sort = { key, dir: { asc: 1, desc: -1 }[p.get('order')] ?? firstDir(key) };
@@ -164,24 +170,105 @@ function mark(i, x, y, size = 1) {   // shape as well as color, so color is neve
   return svg('path', { d, class: `mark c${i}`, transform: `translate(${x} ${y}) scale(${size})` });
 }
 
-// Grid lines for one axis. Both normally run from 0 to axisMax. A minimum score filter zooms its own
-// axis in, from the grid line below the minimum to the one above the highest score in the data.
-function axisTicks(name) {
-  const min = Number(filters.elements[name].value);
-  let from = 0, to = axisMax, step = 10;
-  if (min > 0) {
-    const best = Math.max(0, ...tests.map(t => t[`${name}_score`] ?? 0));
-    const span = best - min;
-    step = span > 40 ? 10 : span > 15 ? 5 : 2;
-    to = Math.min(100, Math.floor(best / step) * step + step);
-    from = Math.max(0, Math.min(to - 2 * step, Math.floor(min / step) * step));
+// Grips beside each axis zoom the graph. They don't filter: tests outside the range are just not drawn.
+const MIN_SPAN = 5;
+const range = k => zoom[k] ?? [0, axisMax];
+const inZoom = p => ['muzzle', 'ear'].every(k => p[k] >= range(k)[0] && p[k] <= range(k)[1]);
+function setZoom(k, lo, hi) {
+  zoom[k] = lo <= 0 && hi >= axisMax ? null : [lo, hi];
+}
+let drawing;
+function zoomTo(k, lo, hi) {
+  setZoom(k, lo, hi);
+  cancelAnimationFrame(drawing);
+  drawing = requestAnimationFrame(() => { renderGraph(); saveView(); });
+}
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function moveGrip(k, end, v) {
+  const [lo, hi] = range(k);
+  v = Math.round(v);
+  end ? zoomTo(k, lo, clamp(v, lo + MIN_SPAN, axisMax)) : zoomTo(k, clamp(v, 0, hi - MIN_SPAN), hi);
+}
+
+function setupZoom() {
+  for (const k in zoom) {
+    const track = el('div', { className: `zoom ${k}` });
+    const scoreAt = e => {
+      const b = track.getBoundingClientRect();
+      return axisMax * (k === 'ear' ? (b.bottom - e.clientY) / b.height : (e.clientX - b.left) / b.width);
+    };
+    const drag = (node, start, move) => {
+      node.onpointerdown = e => {
+        if (e.button) return;
+        const from = start(e);
+        node.setPointerCapture(e.pointerId);
+        node.onpointermove = ev => move(ev, from);
+      };
+      node.onpointerup = node.onpointercancel = () => { node.onpointermove = null; };
+    };
+    // The bar between the grips slides the whole range along.
+    const bar = el('div', { className: 'span' });
+    drag(bar, e => ({ at: scoreAt(e), was: range(k) }), (e, { at, was: [lo, hi] }) => {
+      const by = clamp(Math.round(scoreAt(e) - at), -lo, axisMax - hi);
+      zoomTo(k, lo + by, hi + by);
+    });
+    const grips = ['Lowest', 'Highest'].map((name, end) => {
+      const grip = el('div', { className: 'grip', tabIndex: 0, title: `Drag to zoom the ${k} axis` });
+      grip.setAttribute('role', 'slider');
+      grip.setAttribute('aria-label', `${name} ${k} score on the graph`);
+      grip.setAttribute('aria-orientation', k === 'ear' ? 'vertical' : 'horizontal');
+      drag(grip, e => scoreAt(e) - range(k)[end], (e, off) => moveGrip(k, end, scoreAt(e) - off));
+      grip.onkeydown = e => {
+        const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10, Home: -999, End: 999 }[e.key];
+        if (!by) return;
+        e.preventDefault();
+        moveGrip(k, end, range(k)[end] + by);
+      };
+      return grip;
+    });
+    track.append(bar, ...grips);
+    $('plot').append(track);
   }
-  return Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
+  $('reset-zoom').onclick = () => {
+    zoom = { muzzle: null, ear: null };
+    renderGraph();
+    saveView();
+  };
+}
+
+function placeGrips(W, H, m) {
+  for (const k in zoom) {
+    const track = $('plot').querySelector(`.zoom.${k}`), [lo, hi] = range(k);
+    const pct = v => `${(v / axisMax) * 100}%`;
+    const up = k === 'ear';
+    Object.assign(track.style, up
+      ? { left: '4px', top: `${m.t}px`, height: `${H - m.t - m.b}px` }
+      : { left: `${m.l}px`, top: `${H - 26}px`, width: `${W - m.l - m.r}px` });
+    const [bar, ...grips] = track.children;
+    bar.style.pointerEvents = zoom[k] ? '' : 'none';   // nothing to slide, so let swipes scroll the page
+    Object.assign(bar.style, up ? { bottom: pct(lo), height: pct(hi - lo) } : { left: pct(lo), width: pct(hi - lo) });
+    grips.forEach((g, end) => {
+      g.style[up ? 'bottom' : 'left'] = pct([lo, hi][end]);
+      g.setAttribute('aria-valuemin', end ? lo + MIN_SPAN : 0);
+      g.setAttribute('aria-valuemax', end ? axisMax : hi - MIN_SPAN);
+      g.setAttribute('aria-valuenow', [lo, hi][end]);
+    });
+  }
+}
+
+function axisTicks([lo, hi]) {
+  const span = hi - lo, step = span > 40 ? 10 : span > 15 ? 5 : span > 8 ? 2 : 1;
+  const ticks = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  return ticks;
 }
 
 function renderGraph() {
-  const points = shown.filter(scored);
-  const missing = shown.length - points.length;
+  const all = shown.filter(scored).map(t => ({ t, muzzle: t.muzzle_score ?? t.ear_score, ear: t.ear_score ?? t.muzzle_score }));
+  const points = all.filter(inZoom);
+  const missing = shown.length - all.length, outside = all.length - points.length;
+  $('zoomed').hidden = !zoom.ear && !zoom.muzzle;
+  $('outside').textContent = outside ? `${outside} matching ${outside === 1 ? 'test is' : 'tests are'} outside the zoomed range.` : 'Zoomed in.';
   $('unplotted').textContent = missing
     ? `${missing} matching ${missing === 1 ? 'test is' : 'tests are'} not plotted because they have no AHAAH results.` : '';
 
@@ -193,30 +280,33 @@ function renderGraph() {
     return el('li', {}, key, n);
   }));
 
-  $('star-note').hidden = !points.some(oneSided);
+  $('star-note').hidden = !points.some(p => oneSided(p.t));
 
   hideTip();
   $('plot').querySelector('svg')?.remove();
   const W = $('plot').clientWidth, H = Math.max(340, Math.min(560, W * 0.6));
-  const m = { l: 52, r: 20, t: 20, b: 48 };
-  const xs = axisTicks('muzzle'), ys = axisTicks('ear');
-  const x = v => m.l + ((v - xs[0]) / (xs.at(-1) - xs[0])) * (W - m.l - m.r);
-  const y = v => H - m.b - ((v - ys[0]) / (ys.at(-1) - ys[0])) * (H - m.t - m.b);
+  const m = { l: 78, r: 20, t: 20, b: 76 };   // the left and bottom have room for the zoom grips
+  const [x0, x1] = range('muzzle'), [y0, y1] = range('ear');
+  const x = v => m.l + ((v - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const y = v => H - m.b - ((v - y0) / (y1 - y0)) * (H - m.t - m.b);
   const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'group', 'aria-label': 'Ear score (vertical) against muzzle score (horizontal)' });
-  for (const v of xs) s.append(
-    svg('line', { x1: x(v), x2: x(v), y1: H - m.b, y2: m.t, class: v === xs[0] ? 'axis' : 'grid' }),
+  for (const v of axisTicks([x0, x1])) s.append(
+    svg('line', { x1: x(v), x2: x(v), y1: H - m.b, y2: m.t, class: 'grid' }),
     svg('text', { x: x(v), y: H - m.b + 18, 'text-anchor': 'middle' }, v));
-  for (const v of ys) s.append(
-    svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v === ys[0] ? 'axis' : 'grid' }),
+  for (const v of axisTicks([y0, y1])) s.append(
+    svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' }),
     svg('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v));
   s.append(
-    svg('text', { x: (m.l + W - m.r) / 2, y: H - 8, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
-    svg('text', { transform: `translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
-  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, shown.length ? 'No matching tests have scores.' : 'No tests match these filters.'));
+    svg('line', { x1: m.l, x2: m.l, y1: H - m.b, y2: m.t, class: 'axis' }),
+    svg('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'axis' }));
+  s.append(
+    svg('text', { x: (m.l + W - m.r) / 2, y: H - 38, 'text-anchor': 'middle' }, 'Muzzle score (higher = less hazard)'),
+    svg('text', { transform: `translate(42 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, 'Ear score (higher = less hazard)'));
+  if (!points.length) s.append(svg('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle' }, outside ? 'All matching tests are outside the zoomed range.' : shown.length ? 'No matching tests have scores.' : 'No tests match these filters.'));
 
   const stars = [];   // drawn last, so other marks can't cover them
-  marks = points.map(t => {
-    const p = { t, x: x(t.muzzle_score ?? t.ear_score), y: y(t.ear_score ?? t.muzzle_score) };
+  marks = points.map(({ t, muzzle, ear }) => {
+    const p = { t, x: x(muzzle), y: y(ear) };
     p.node = mark(slot(t), p.x, p.y, W < 600 ? 0.65 : 1);   // smaller on phones, where points crowd
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');
@@ -238,6 +328,7 @@ function renderGraph() {
   s.addEventListener('pointerdown', track);
   s.addEventListener('pointerleave', hideTip);
   $('plot').prepend(s);
+  placeGrips(W, H, m);
 }
 
 function showTip(p) {
@@ -264,7 +355,7 @@ function hideTip() {
 
 function setup() {
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
-  // Based on all tests, not the filtered ones. Only the minimum score filters change the axes (axisTicks).
+  // Based on all tests, not the filtered ones, so filtering never moves a point.
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
@@ -319,6 +410,7 @@ function setup() {
     const open = filters.classList.toggle('open');
     $('more-filters').setAttribute('aria-expanded', open);
   };
+  setupZoom();
   openView();
   filters.addEventListener('input', applyFilters);
   filters.addEventListener('reset', () => setTimeout(applyFilters));

@@ -126,6 +126,8 @@ figcaption { color: var(--ink-2); font-size: 13px; }
 .wide .used { fill: var(--s1); opacity: .12; }
 .wide .wave { fill: var(--s1); stroke: var(--s1); stroke-width: .8; }
 .wide .edge { stroke: var(--ink); stroke-dasharray: 3 3; }
+.prose h3 { margin: 24px 0 8px; font-size: 16px; }
+.plain caption { padding: 10px 8px; text-align: left; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--grid); }
 .plain th { padding: 8px; font-size: 13px; color: var(--ink-2); }
 .plain tr:last-child td { border-bottom: 0; }
 @media (max-width: 720px) {

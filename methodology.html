@@ -10,7 +10,7 @@
 </head>
 <body class="prose">
 <header>
-  <p class="nav"><a href="./">← All tests</a></p>
+  <p class="nav"><a href="./">← All tests</a> · <a href="how-to-use.html">How to use</a></p>
   <h1>How the Silencer Summit AHUs are calculated</h1>
   <p>Thunder Beast Arms (TBAC) publishes sound recordings from the Silencer Summits, but no AHAAH results. HushIndex runs those recordings through the U.S. Army’s AHAAH program to get them. The AHUs are HushIndex’s own calculations, not TBAC’s.</p>
 </header>
@@ -119,12 +119,13 @@
   <h2>The program and how it was checked</h2>
   <p>The program is <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH version 2.1</a>, the Army Research Laboratory release for MIL-STD-1474E. It is unmodified and runs on Linux through Wine, with a script working its menus. The release includes a sample recording with saved results of 391.0 warned and 2,237 unwarned, and this setup gives the same numbers.</p>
   <p>As a check that each recording is matched to the right test, its highest pressure was compared with the peak TBAC publishes, worked out the same way TBAC does. Of 2,574 microphone averages from 858 tests, 2,572 agree within 0.1 dB, and the largest difference is 0.6 dB.</p>
-  <h2>Limits</h2>
+  <h2 id="limits">Limits</h2>
+  <p>These are the limits of the calculation. For which tests can be compared, see <a href="how-to-use.html">how to use HushIndex</a>.</p>
   <ul>
     <li>The clip length is a choice. The standard only says to trim recordings to “a suitable length”, so results from other testers may not be directly comparable.</li>
     <li>HushIndex averages the shots. MIL-STD-1474E uses the worst shot instead.</li>
     <li>Shots in the same test can differ a lot, so small gaps between scores may not mean much. In one test the five shots score from 55 to 73 at the ear.</li>
-    <li>Scores aren’t corrected for the gun or the load, so compare tests with the same ammo and host where possible.</li>
+    <li>Scores aren’t corrected for the gun, the load or the tester.</li>
     <li>The 9mm tests all use a 165gr load <a href="https://www.targetbarn.com/broad-side/?p=7206">advertised at about 800 fps</a>. A 147gr load at about 985 fps carries more energy and would probably score lower, especially at the ear.</li>
     <li>Two tests use four shots instead of five, because TBAC’s fifth recording is a copy of another shot: B&amp;T SD-762Rotex on .308 Win and Dillon Rifle Co DRC308 on .300 Win Mag.</li>
     <li>The 5.56 NATO bare muzzle test is a single shot. TBAC has only one valid recording for it.</li>

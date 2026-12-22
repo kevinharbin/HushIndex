@@ -12,7 +12,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 |---|---|
 | `suppressor` | Make and model |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB` |
-| `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown |
+| `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
 | `tester` | Name of the tester |

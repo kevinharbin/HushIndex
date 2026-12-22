@@ -7,12 +7,12 @@ const fmt = s => (s === null ? '–' : s.toFixed(1));
 
 const COLS = [
   ['suppressor', 'Suppressor'], ['ear_score', 'Ear score', 'score'], ['muzzle_score', 'Muzzle score', 'score'],
-  ['ammo', 'Ammo'], ['load', 'Load'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
+  ['ammo', 'Ammo'], ['host', 'Host'], ['test_date', 'Test date'], ['tester', 'Tester'],
   ['ear_unwarned', 'Ear unwarned', 'ahu'], ['ear_warned', 'Ear warned', 'ahu'],
   ['muzzle_unwarned', 'Muzzle unwarned', 'ahu'], ['muzzle_warned', 'Muzzle warned', 'ahu'],
 ];
 
-const WRAP = ['suppressor', 'load', 'host'];   // may take two lines
+const WRAP = ['suppressor', 'host'];   // may take two lines
 
 let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };
@@ -66,6 +66,7 @@ function render() {
 }
 
 function cell(t, k, type) {
+  if (k === 'ammo') return el('td', { className: 'wrap ammo' }, t.ammo, t.load && el('span', { className: 'load' }, t.load));
   if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
   if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
   if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : String(t[k]));
@@ -81,7 +82,8 @@ function renderTable() {
   $('sort-dir').textContent = dir > 0 ? '↑' : '↓';
   $('sort-dir').ariaLabel = dir > 0 ? 'Lowest first. Switch to highest first' : 'Highest first. Switch to lowest first';
   const sorted = [...shown].sort((a, b) => {
-    const x = a[key], y = b[key];
+    const value = t => (key === 'ammo' ? `${t.ammo} ${t.load}` : t[key]);
+    const x = value(a), y = value(b);
     if (x === null || y === null) return (x === null) - (y === null);   // blanks last
     return dir * (typeof x === 'number' ? x - y : x.localeCompare(y, undefined, { numeric: true }));
   });

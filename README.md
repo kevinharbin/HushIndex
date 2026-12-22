@@ -26,7 +26,9 @@ Don't add scores. They are always calculated. Every pull request is checked for 
 
 ## Silencer Summit data
 
-The Silencer Summit rows come from the 2024, 2025 and 2026 SILENCER SUMMIT, published by Thunder Beast Arms (TBAC) on its [consolidated results page](https://thunderbeastarms.com/sound/consolidated/). TBAC allows anyone to use the numbers and recordings if they are credited this way. Bare muzzle tests are included for comparison.
+The Silencer Summit rows come from the [2024 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2024/), [2025 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2025/) and [2026 SILENCER SUMMIT](https://thunderbeastarms.com/sound/summit2026/), by Thunder Beast Arms Corporation (TBAC), using its [consolidated list](https://thunderbeastarms.com/sound/consolidated/). The `tester` column names the year each test came from. Bare muzzle tests are included for comparison.
+
+TBAC lets anyone use its raw data (the numbers, the CSV file and the waveform files) if it is footnoted to the Silencer Summit it came from. Keep that credit if you reuse this data. TBAC's pages, text and graphs are copyrighted and may not be reproduced without its written permission, so don't add them here; link to them instead. HushIndex is not affiliated with TBAC.
 
 TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) explains how. Three Silencer Summit tests have no scores because their recordings couldn't be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight's Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.
 

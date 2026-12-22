@@ -5,9 +5,9 @@
 // Called once per position (ear, then muzzle) with that position's average
 // AHAAH results. Must return a number from 0 to 100, higher = less hazard.
 //
-// It follows what PEW Science publishes about its Suppression Rating: warned
-// AHAAH results, a limit of 500 for occasional exposure, and a scale that is a
-// straight line against the logarithm of the number of shots. README.md has more.
+// It counts the shots that fit within the AHAAH limit for occasional exposure
+// (500), using the warned result, and puts that count on a logarithmic scale.
+// README.md has more.
 //
 // Spreadsheet version (B2 = warned):
 // =MAX(0, MIN(100, 10 * LN(500/B2) - 10))

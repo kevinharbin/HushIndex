@@ -28,7 +28,7 @@ Don't add scores. They are always calculated. Every pull request is checked for 
 
 The Silencer Summit rows come from the 2024, 2025 and 2026 SILENCER SUMMIT, published by Thunder Beast Arms (TBAC) on its [consolidated results page](https://thunderbeastarms.com/sound/consolidated/). TBAC allows anyone to use the numbers and recordings if they are credited this way. Bare muzzle tests are included for comparison.
 
-TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) explains how. So far that covers every bare muzzle test, plus three suppressors for each ammo and host: the quietest, the middle one and the loudest by TBAC's sound level at the shooter's ear. The other rows have no scores yet.
+TBAC doesn't publish AHAAH results. HushIndex calculates them from TBAC's recordings, and [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) explains how. So far that covers every bare muzzle test, plus three suppressors for each ammo and host (the quietest, the middle one and the loudest by TBAC's sound level at the shooter's ear) and 38 more tests in .308 Win, 5.56 NATO and 9mm. The other rows have no scores yet.
 
 `ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 
@@ -46,6 +46,29 @@ Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host "Al
 
 Names follow TBAC's spelling, except where the same maker or model was spelled more than one way and has been corrected here.
 
+## Decisions
+
+**Data**
+
+- Each test is its own row. Repeat tests of the same suppressor are never merged or averaged.
+- Silencer Summit rows come only from TBAC's consolidated list.
+- Subsonic loads count as a separate ammo (`SUB`), and different guns count as separate hosts.
+- Makers "OSS" and "RD" are left as TBAC lists them for now.
+
+**AHAAH results**
+
+- Each clip ends about 25 ms after the shot, before most of the wall echoes.
+- The result for a position is the average of its shots, not the worst shot.
+- The muzzle result is the average of the left and right muzzle microphones.
+
+**Scores**
+
+- Scores use the warned result and the 500 limit.
+- Scores are calculated when the page loads and never stored in the data.
+- There is no correction for host or ammo. Compare tests with the same ammo and host where possible. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
+
+The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html).
+
 ## Change the equation
 
 The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, and every score is recalculated the next time the page loads. The current one, as a spreadsheet formula with `B2` = warned:
@@ -54,9 +77,12 @@ The equation is defined once, in [`formula.js`](formula.js). Edit it, commit, an
 =MAX(0, MIN(100, 10 * LN(500/B2) - 10))
 ```
 
-This counts how many shots fit within 500 AHU, the AHAAH limit for occasional exposure, and puts that count on a log scale. About 3 shots scores 0 and about 60,000 scores 100. Unwarned results are recorded but don't affect the score.
+How it works:
 
-It is meant to give results similar to the PEW Science Suppression Rating, whose exact calculation isn't public. It uses what PEW Science does publish: [warned AHAAH results and the 500 limit for occasional exposure](https://pewscience.com/silencer-sound-standard-hearing-effects), and [the rating scale](https://pewscience.com/silencer-sound-standard-suppression-rating), a straight line against the logarithm of the shot count. For 36 pairs of tests of the same, or nearly the same, suppressor, the scores differ from PEW Science's by 4 points on average. HushIndex is not affiliated with PEW Science.
+- **Shot count.** 500 divided by the warned result. 500 AHU in 24 hours is the AHAAH limit for occasional exposure, meaning no more than once a week.
+- **Scale.** Logarithmic. Halving the AHU adds about 7 points, wherever the test sits on the scale. About 3 shots scores 0 and about 60,000 scores 100.
+- **Unwarned results** are recorded and shown but don't affect the score.
+- **Same equation everywhere.** Ear and muzzle, and every caliber, are scored the same way.
 
 If you change the equation, update the spreadsheet version here and in the comment in `formula.js`.
 

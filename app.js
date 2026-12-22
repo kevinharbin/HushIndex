@@ -19,7 +19,7 @@ const MULTI = ['ammo', 'host', 'tester'];   // filters that take several choices
 const WRAP = ['suppressor', 'host'];   // may take two lines
 
 let tests = [], shown = [];
-let sort = { key: 'ear_score', dir: -1 };
+let sort = { key: 'ear_score', dir: -1 };   // same as DEFAULT_SORT
 let axisMax = 100;
 let marks = [];
 
@@ -39,6 +39,34 @@ const scored = t => t.ear_score !== null || t.muzzle_score !== null;
 // Tested at one position only: the graph uses that score on both axes, with an asterisk.
 const oneSided = t => scored(t) && (t.ear_score === null || t.muzzle_score === null);
 const scoreText = t => `Ear ${fmt(t.ear_score)}, muzzle ${fmt(t.muzzle_score)}${oneSided(t) ? '*' : ''}`;
+
+// The filters, sort and view are kept in the address, so a link reopens the same view.
+const DEFAULT_SORT = 'ear_score';
+function viewUrl() {
+  const p = new URLSearchParams([...new FormData(filters)].filter(([, v]) => v.trim()));
+  if (sort.key !== DEFAULT_SORT || sort.dir !== firstDir(sort.key)) {
+    p.set('sort', sort.key);
+    p.set('order', sort.dir > 0 ? 'asc' : 'desc');
+  }
+  const url = new URL(location);
+  url.search = p;
+  return url.href;
+}
+let saving;
+function saveView() {   // short wait, because browsers limit how often the address can change
+  clearTimeout(saving);
+  saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
+}
+function openView() {
+  filters.reset();   // some browsers refill the form on reload
+  const p = new URLSearchParams(location.search);
+  for (const field of filters.querySelectorAll('input')) {
+    if (field.type === 'checkbox') field.checked = p.getAll(field.name).includes(field.value);
+    else field.value = p.get(field.name) ?? '';
+  }
+  const key = p.get('sort');
+  if (COLS.some(([k]) => k === key)) sort = { key, dir: { asc: 1, desc: -1 }[p.get('order')] ?? firstDir(key) };
+}
 
 function applyFilters() {
   const data = new FormData(filters);
@@ -60,6 +88,7 @@ function applyFilters() {
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
   $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
   render();
+  saveView();
 }
 
 function render() {
@@ -82,6 +111,12 @@ function cell(t, k, type) {
 
 // Scores and dates start with the highest or newest; everything else starts from the lowest.
 const firstDir = key => (key.endsWith('_score') || key === 'test_date' ? -1 : 1);
+
+function setSort(key, dir) {
+  sort = { key, dir };
+  renderTable();
+  saveView();
+}
 
 function renderTable() {
   const { key, dir } = sort;
@@ -236,8 +271,7 @@ function setup() {
   $('head').append(...COLS.map(([key, label, type]) => {
     const button = el('button', { type: 'button' }, label, el('span', { ariaHidden: 'true' }));
     button.onclick = () => {
-      sort = { key, dir: sort.key === key ? -sort.dir : firstDir(key) };
-      renderTable();
+      setSort(key, sort.key === key ? -sort.dir : firstDir(key));
     };
     const th = el('th', { scope: 'col', className: type ? 'num' : '' }, button);
     if (type === 'score') {
@@ -251,12 +285,23 @@ function setup() {
 
   if (location.hash === '#how-scores') $('how-scores').open = true;
   $('sort-key').append(...COLS.map(([key, label]) => new Option(label, key)));
-  $('sort-key').onchange = e => { sort = { key: e.target.value, dir: firstDir(e.target.value) }; renderTable(); };
-  $('sort-dir').onclick = () => { sort = { ...sort, dir: -sort.dir }; renderTable(); };
+  $('sort-key').onchange = e => setSort(e.target.value, firstDir(e.target.value));
+  $('sort-dir').onclick = () => setSort(sort.key, -sort.dir);
+  $('copy-link').onclick = async () => {
+    const button = $('copy-link'), label = 'Copy link';
+    try {
+      await navigator.clipboard.writeText(viewUrl());
+      button.textContent = 'Link copied';
+      setTimeout(() => { button.textContent = label; }, 2000);
+    } catch {
+      prompt('Copy this link:', viewUrl());
+    }
+  };
   $('more-filters').onclick = () => {
     const open = filters.classList.toggle('open');
     $('more-filters').setAttribute('aria-expanded', open);
   };
+  openView();
   filters.addEventListener('input', applyFilters);
   filters.addEventListener('reset', () => setTimeout(applyFilters));
   filters.addEventListener('submit', e => e.preventDefault());

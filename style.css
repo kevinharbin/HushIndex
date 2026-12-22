@@ -28,6 +28,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 20px 0 12px; }
 .bar p { margin: 0; color: var(--ink-2); }
+#copy-link { min-width: 106px; }
 .switch { display: flex; }
 .switch button { min-width: 84px; }
 .switch button:first-child { border-radius: 6px 0 0 6px; }
@@ -105,7 +106,8 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
   #filters button[type=reset] { grid-column: 1 / -1; }
   #more-filters[aria-expanded=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
   .bar { margin: 14px 0 10px; }
-  #sorter { display: flex; align-items: center; gap: 8px; width: 100%; }
+  #count { order: 1; width: 100%; }
+  #sorter { order: 1; display: flex; align-items: center; gap: 8px; width: 100%; }
   #sorter select { flex: 1; min-width: 0; }
   #sorter button { width: 44px; padding: 0; }
   .scroll { overflow: visible; }

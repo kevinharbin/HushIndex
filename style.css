@@ -134,6 +134,8 @@ figcaption { color: var(--ink-2); font-size: 13px; }
   .plain thead { display: table-header-group; }
   .plain { display: table; }
   .plain tbody { display: table-row-group; }
+  .plain .load { display: block; }
+  .plain .load::before { content: none; }
   .plain tbody tr { display: table-row; }
   .plain tbody td { display: table-cell; padding: 8px; border-bottom: 1px solid var(--grid); color: var(--ink); }
 }

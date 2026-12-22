@@ -60,25 +60,28 @@
     <figcaption>One shot at the shooter’s ear: FPM Nyati on the .308 rifle, 2024.</figcaption>
   </figure>
   <p>AHAAH adds up hazard over the whole clip, so the clip’s length changes the result. Each clip ends at 75 ms on the recording, about 25 ms after the shot. TBAC <a href="https://thunderbeastarms.com/sound/summit2025/#EXPERIMENTAL-SETUP">found that echoes from the walls arrive at about that point</a> and ends its own sound level measurement there too. Past it, the clip would be measuring the building.</p>
-  <h3>How much the cutoff changes a score</h3>
-  <p>To measure this, four tests from the 2024 Silencer Summit were each calculated twice from the same recordings. Only the point where the clip ends was changed:</p>
+  <h3>How much the cutoff changes the result</h3>
+  <p>This matters most for quiet suppressors. These are AHU for the same shots with two cutoffs:</p>
   <ul>
     <li><strong>Short clip:</strong> ends 25 ms after the shot, before most of the wall echoes. This is what HushIndex uses.</li>
     <li><strong>Long clip:</strong> ends 120 ms after the shot, so it includes the wall echoes.</li>
   </ul>
   <div class="scroll">
     <table class="plain">
-      <caption>Ear score from 0 to 100, where higher is better. Each is based on the average of five shots.</caption>
-      <thead><tr><th scope="col">Suppressor</th><th scope="col">Ammo</th><th scope="col" class="num">Short clip (used)</th><th scope="col" class="num">Long clip</th><th scope="col" class="num">Difference</th></tr></thead>
+      <caption>AHU at the shooter’s ear, where lower is better. Each is the average of five shots from the 2024 Silencer Summit.</caption>
+      <thead>
+        <tr><th scope="col" rowspan="2">Suppressor and ammo</th><th scope="colgroup" colspan="2" class="num">Unwarned</th><th scope="colgroup" colspan="2" class="num">Warned</th></tr>
+        <tr><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th><th scope="col" class="num">Short clip</th><th scope="col" class="num">Long clip</th></tr>
+      </thead>
       <tbody>
-        <tr><td>FPM Nyati</td><td>.308 Win</td><td class="num">53.5</td><td class="num">26.3</td><td class="num">27.2</td></tr>
-        <tr><td>FPM Dirty Dachshund</td><td>.308 Win</td><td class="num">51.9</td><td class="num">25.5</td><td class="num">26.4</td></tr>
-        <tr><td>FPM Nein</td><td>.308 Win</td><td class="num">37.6</td><td class="num">19.5</td><td class="num">18.1</td></tr>
-        <tr><td>FPM Dirty Dachshund</td><td>5.56 NATO</td><td class="num">8.6</td><td class="num">6.1</td><td class="num">2.5</td></tr>
+        <tr><td>FPM Nyati<span class="load">.308 Win</span></td><td class="num">8.70</td><td class="num">25.34</td><td class="num">1.39</td><td class="num">17.02</td></tr>
+        <tr><td>FPM Dirty Dachshund<span class="load">.308 Win</span></td><td class="num">11.02</td><td class="num">28.27</td><td class="num">1.59</td><td class="num">18.15</td></tr>
+        <tr><td>FPM Nein<span class="load">.308 Win</span></td><td class="num">33.16</td><td class="num">57.28</td><td class="num">5.37</td><td class="num">28.26</td></tr>
+        <tr><td>FPM Dirty Dachshund<span class="load">5.56 NATO</span></td><td class="num">167.96</td><td class="num">174.85</td><td class="num">26.43</td><td class="num">33.47</td></tr>
       </tbody>
     </table>
   </div>
-  <p>The long clip scores lower every time because everything after the cutoff, mostly echoes, adds hazard. Suppressors with better scores lose the most: their shots add so little hazard that the echoes make up a large share of the total.</p>
+  <p>The long clip gives higher AHU every time because everything after the cutoff, mostly echoes, adds hazard. For the quietest test here, FPM Nyati, warned AHU is about 12 times as high. For the loudest, FPM Dirty Dachshund on 5.56 NATO, it is about 1.3 times as high.</p>
   <p>The echo from the ground arrives about 7 ms after the shot and overlaps it, so it can’t be removed. The bullet’s supersonic crack is also left in.</p>
 
   <h2>Steps for each shot</h2>

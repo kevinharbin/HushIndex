@@ -2,11 +2,11 @@
 
 Suppressor scores calculated from [AHAAH](https://arl.devcom.army.mil/resources/ahaah/) (Auditory Hazard Assessment Algorithm for Humans) results at the shooter's ear and at the muzzle. The page has a sortable table and a graph that share the same filters.
 
-Each test gets two scores from 0 to 100, one for the ear and one for the muzzle. Higher means less modeled hearing hazard. Scores compare tests; they do not mean a setup is safe without hearing protection. Read [how to use Shush Index](https://kevinharbin.github.io/HushIndex/how-to-use.html) for what affects a result and why to use caution when extrapolating from it.
+Each test gets two scores from 0 to 100, one for the ear and one for the muzzle. Higher means less modeled hearing hazard. Scores compare tests; they do not mean a setup is safe without hearing protection. Read [how to use Shush Index](https://kevinharbin.github.io/ShushIndex/how-to-use.html) for what affects a result and why to use caution when extrapolating from it.
 
 ## Add a test
 
-First post your data publicly, so anyone can check it: [how you can help](https://kevinharbin.github.io/HushIndex/help.html) lists what to include. Then add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull request, or fork the repo and keep your own list.
+First post your data publicly, so anyone can check it: [how you can help](https://kevinharbin.github.io/ShushIndex/help.html) lists what to include. Then add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull request, or fork the repo and keep your own list.
 
 | Column | What goes in it |
 |---|---|
@@ -26,11 +26,11 @@ Don't add scores. They are always calculated. Every pull request is checked for 
 
 ## Sources
 
-Tests can come from any source. The scores are calculated the same way for all of them, but each source gets its AHAAH results its own way. [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) covers what is shared and links to the method for each source.
+Tests can come from any source. The scores are calculated the same way for all of them, but each source gets its AHAAH results its own way. [methodology.html](https://kevinharbin.github.io/ShushIndex/methodology.html) covers what is shared and links to the method for each source.
 
 | Source | AHAAH results from | Method |
 |---|---|---|
-| Silencer Summit | Shush Index, from TBAC's recordings | [methodology-silencer-summit.html](https://kevinharbin.github.io/HushIndex/methodology-silencer-summit.html) |
+| Silencer Summit | Shush Index, from TBAC's recordings | [methodology-silencer-summit.html](https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html) |
 | OpenPew | OpenPew | [OpenPew's post](https://x.com/op_industries_/status/2040845190714249523) |
 
 To add a source:
@@ -46,7 +46,7 @@ The Silencer Summit rows come from the [2024 SILENCER SUMMIT](https://thunderbea
 
 TBAC lets anyone use its raw data (the numbers, the CSV file and the waveform files) if it is footnoted to the Silencer Summit it came from. Keep that credit if you reuse this data. TBAC's pages, text and graphs are copyrighted and may not be reproduced without its written permission, so don't add them here; link to them instead. Shush Index is not affiliated with TBAC.
 
-TBAC doesn't publish AHAAH results. Shush Index calculates them from TBAC's recordings, and [methodology-silencer-summit.html](https://kevinharbin.github.io/HushIndex/methodology-silencer-summit.html) explains how. Three Silencer Summit tests have no scores because their recordings couldn't be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight's Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.
+TBAC doesn't publish AHAAH results. Shush Index calculates them from TBAC's recordings, and [methodology-silencer-summit.html](https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html) explains how. Three Silencer Summit tests have no scores because their recordings couldn't be found in the files TBAC publishes: Ecco Machine Salamander on .22 LR, and Knight's Armament Co 556 CRS-1 and 556 MCQ-1 on 5.56 NATO.
 
 `ammo`, `load` and `host` come from TBAC's `CART` code and the host list on its [2024](https://thunderbeastarms.com/sound/summit2024/#HOSTS), [2025](https://thunderbeastarms.com/sound/summit2025/#HOSTS) and [2026](https://thunderbeastarms.com/sound/summit2026/#HOSTS) pages. Every code used here has the same gun and load in each year that lists it:
 
@@ -85,7 +85,7 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 - Scores are calculated when the page loads and never stored in the data.
 - There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
 
-The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/HushIndex/methodology.html) and the method page for each source.
+The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/ShushIndex/methodology.html) and the method page for each source.
 
 ## Change the equation
 

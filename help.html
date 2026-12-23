@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How you can help - HushIndex</title>
+<meta name="description" content="How to add suppressor sound tests to HushIndex, start testing, or report a mistake.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="prose">
+<header>
+  <p class="nav"><a href="./">← All tests</a> · <a href="how-to-use.html">How to use</a> · <a href="methodology.html">Methodology</a></p>
+  <h1>How you can help</h1>
+  <p>HushIndex gets more useful with every test, especially from new testers, guns and ammo. You can add tests you’ve already run, start testing, or point out mistakes.</p>
+</header>
+<main>
+  <h2 id="add">If you’ve already run tests</h2>
+  <p>Post your data publicly first, then add it here with a link to it. The link lets anyone check a result, and lets it be recalculated if the method changes.</p>
+
+  <h3>1. Post your data publicly</h3>
+  <p>Put it somewhere anyone can open without an account and that will stay up, such as a GitHub repository. Include:</p>
+  <ul>
+    <li><strong>The recordings,</strong> one file per shot and microphone, uncut. Say what the units and sampling rate are.</li>
+    <li><strong>What was tested:</strong> suppressor, gun, barrel length, exact load and date.</li>
+    <li><strong>How it was recorded:</strong> microphone positions, equipment, indoors or outdoors, and what was nearby that could echo.</li>
+    <li><strong>Your AHAAH results,</strong> if you have them: warned and unwarned for each shot, and how you trimmed the recordings.</li>
+    <li><strong>Permission to use it.</strong> Say that others may use the data, and how you want to be credited.</li>
+  </ul>
+
+  <h3>2. Add it to HushIndex</h3>
+  <ol>
+    <li>Open <a href="https://github.com/kevinharbin/HushIndex/edit/main/data/tests.csv">the test list on GitHub</a>. You need a free account. GitHub makes your own copy to edit.</li>
+    <li>Add one line per test. The <a href="https://github.com/kevinharbin/HushIndex#add-a-test">README</a> explains each column. Every test gets its own line, even repeats of the same suppressor.</li>
+    <li>Put the link to your public data in the <code>test_url</code> column.</li>
+    <li>Create a pull request, and put the link in its description too. If you’re new here, follow the README’s <a href="https://github.com/kevinharbin/HushIndex#sources">steps for adding a source</a> as well.</li>
+  </ol>
+  <p>If you have recordings but no AHAAH results, leave those columns blank. The test is listed without a score until someone calculates them. Don’t add scores yourself, because the site works them out.</p>
+
+  <h2 id="test">If you want to start testing</h2>
+  <p><strong>OpenPew</strong> has shared its testing setup so others can build and improve it. Find it through <a href="https://x.com/openpewproject">OpenPew on X</a>.</p>
+  <p>Whatever setup you use, these make the results usable here:</p>
+  <ul>
+    <li><strong>Use equipment made for gunshots.</strong> Phones and ordinary decibel meters are too slow. The Army standard, MIL-STD-1474E, asks for at least 192,000 samples per second.</li>
+    <li><strong>Record at the shooter’s ear and beside the muzzle.</strong> Measure where the microphones are and write it down.</li>
+    <li><strong>Fire several shots per test.</strong> The Silencer Summit tests use five. Keep the first one, which is often louder.</li>
+    <li><strong>Record the bare muzzle too,</strong> with the same gun and ammo, for comparison.</li>
+    <li><strong>Keep the whole recording,</strong> including the quiet just before the shot, which AHAAH needs. Make sure the loudest shot doesn’t go over the equipment’s limit.</li>
+    <li><strong>Get away from walls and roofs</strong> if you can, because echoes add sound.</li>
+  </ul>
+  <p>The <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH program</a> comes from the Army Research Laboratory. The <a href="methodology-silencer-summit.html">Silencer Summit method</a> shows one way to get from recordings to results. Wear hearing protection for every shot, suppressed or not.</p>
+
+  <h2 id="fix">If you spot a mistake or have an idea</h2>
+  <p><a href="https://github.com/kevinharbin/HushIndex/issues/new">Open an issue on GitHub</a>. For a wrong name, load or number, include a link to the test that shows the right one.</p>
+</main>
+</body>
+</html>

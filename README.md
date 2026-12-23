@@ -6,7 +6,7 @@ Each test gets two scores from 0 to 100, one for the ear and one for the muzzle.
 
 ## Add a test
 
-Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull request, or fork the repo and keep your own list.
+First post your data publicly, so anyone can check it: [how you can help](https://kevinharbin.github.io/HushIndex/help.html) lists what to include. Then add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull request, or fork the repo and keep your own list.
 
 | Column | What goes in it |
 |---|---|
@@ -16,7 +16,7 @@ Add one line per test to [`data/tests.csv`](data/tests.csv) and open a pull requ
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
 | `tester` | Name of the tester, spelled the same way as existing rows. A new tester also needs [adding as a source](#sources) |
-| `test_url` | Link to the test |
+| `test_url` | Public link to the test and its data |
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 

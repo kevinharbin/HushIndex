@@ -1,4 +1,4 @@
-// THE HUSHINDEX EQUATION. This is the only place it is defined.
+// THE SHUSH INDEX EQUATION. This is the only place it is defined.
 // Edit score() and every result on the page is recalculated on the next load;
 // no scores are stored in the data file.
 //

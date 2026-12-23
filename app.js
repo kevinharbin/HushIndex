@@ -22,6 +22,7 @@ let tests = [], shown = [];
 let sort = { key: 'ear_score', dir: -1 };   // same as DEFAULT_SORT
 let axisMax = 100;
 let zoom = { muzzle: null, ear: null };   // [lowest, highest] score on that graph axis, or null for all of it
+let picks = [];   // suppressors highlighted on the graph, numbered in the order they were picked
 let marks = [];
 
 function el(tag, props = {}, ...children) {
@@ -50,13 +51,14 @@ function viewUrl() {
     p.set('order', sort.dir > 0 ? 'asc' : 'desc');
   }
   for (const k in zoom) if (zoom[k]) p.set(`${k}_range`, zoom[k].join('-'));
+  for (const name of picks) p.append('highlight', name);
   const url = new URL(location);
   url.search = p;
   return url.href;
 }
 let saving;
 function saveView() {
-  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered, sorted or zoomed
+  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered, sorted, zoomed or highlighted
   // short wait, because browsers limit how often the address can change
   clearTimeout(saving);
   saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
@@ -72,6 +74,10 @@ function openView() {
     const [, lo, hi] = /^(\d+)-(\d+)$/.exec(p.get(`${k}_range`)) ?? [];
     if (lo !== undefined && hi - lo >= MIN_SPAN && hi <= axisMax) setZoom(k, Number(lo), Number(hi));
   }
+  const names = p.getAll('highlight').map(sameName);
+  const boxes = [...$('highlight').querySelectorAll('[type=checkbox]')];
+  for (const box of boxes) box.checked = names.includes(sameName(box.value));
+  picks = boxes.filter(b => b.checked).map(b => b.value).sort((a, b) => names.indexOf(sameName(a)) - names.indexOf(sameName(b)));
   const key = p.get('sort');
   if (COLS.some(([k]) => k === key)) sort = { key, dir: { asc: 1, desc: -1 }[p.get('order')] ?? firstDir(key) };
 }
@@ -256,6 +262,54 @@ function placeGrips(W, H, m) {
   }
 }
 
+// Highlighting fades every other suppressor. It doesn't filter: the rest stay on the graph in gray.
+const sameName = s => s.toLowerCase();   // testers capitalize some names differently from year to year
+const pickOf = t => picks.findIndex(name => sameName(name) === sameName(t.suppressor));
+function setupHighlight(byName) {
+  const menu = $('highlight'), find = menu.querySelector('[type=search]');
+  const names = new Map(tests.filter(scored).map(t => [sameName(t.suppressor), t.suppressor]));
+  const labels = [...names.values()].sort(byName).map(value =>
+    el('label', {}, el('input', { type: 'checkbox', value }), value));
+  const none = el('p', { className: 'hint', hidden: true }, 'No suppressors match.');
+  menu.querySelector('.options').append(...labels, none);
+  find.oninput = () => {
+    const words = sameName(find.value).split(/\s+/);
+    for (const label of labels) label.hidden = !words.every(w => sameName(label.textContent).includes(w));
+    none.hidden = labels.some(label => !label.hidden);
+  };
+  menu.onchange = e => { if (e.target.type === 'checkbox') pick(e.target.value, e.target.checked); };
+}
+function pick(name, on) {
+  picks = on ? [...picks, name] : picks.filter(n => n !== name);
+  for (const box of $('highlight').querySelectorAll('[type=checkbox]')) if (box.value === name) box.checked = on;
+  renderGraph();
+  saveView();
+}
+function renderPicks(points) {
+  $('highlight').querySelector('b').textContent = picks.length > 1 ? `${picks.length} selected` : picks[0] ?? 'None';
+  $('picks').replaceChildren(...picks.map((name, i) => {
+    const n = points.filter(p => pickOf(p.t) === i).length;
+    const button = el('button', { type: 'button', title: 'Remove highlight' },
+      el('strong', {}, i + 1), ` ${name} `, el('span', {}, n ? `${n} ${n === 1 ? 'test' : 'tests'}` : 'none in this view'), el('span', { ariaHidden: 'true' }, ' ×'));
+    button.setAttribute('aria-label', `${button.textContent.replace(' ×', '')}. Remove highlight`);
+    button.onclick = () => { pick(name, false); ($('picks').querySelector('button') ?? $('highlight').querySelector('summary')).focus(); };
+    return el('li', {}, button);
+  }));
+}
+// Puts each number on whichever side of its mark is least crowded by other highlighted marks and numbers.
+function numberPicks(list, W, H, m) {
+  const taken = list.map(p => [p.x, p.y]);
+  return list.map(p => {
+    const n = String(pickOf(p.t) + 1);
+    const spots = [[13, 0], [-13, 0], [0, -14], [0, 14], [11, -11], [-11, -11], [11, 11], [-11, 11]].map(([dx, dy]) => [p.x + dx, p.y + dy]);
+    const crowd = ([x, y]) => (x < m.l + 5 || x > W - 5 || y < 8 || y > H - m.b - 6 ? 99 : 0) +
+      taken.reduce((sum, [a, b]) => sum + Math.max(0, 14 - Math.hypot(a - x, b - y)), 0);
+    const best = spots.reduce((a, b) => (crowd(b) < crowd(a) - 0.01 ? b : a));
+    taken.push(best);
+    return svg('text', { x: best[0], y: best[1] + 4.5, 'text-anchor': 'middle', class: 'number', 'aria-hidden': 'true' }, n);
+  });
+}
+
 function axisTicks([lo, hi]) {
   const span = hi - lo, step = span > 40 ? 10 : span > 15 ? 5 : span > 8 ? 2 : 1;
   const ticks = [];
@@ -280,6 +334,8 @@ function renderGraph() {
     return el('li', {}, key, n);
   }));
 
+  renderPicks(points);
+  if (picks.length) points.sort((a, b) => (pickOf(a.t) >= 0) - (pickOf(b.t) >= 0));   // highlighted ones drawn on top
   $('star-note').hidden = !points.some(p => oneSided(p.t));
 
   hideTip();
@@ -307,17 +363,19 @@ function renderGraph() {
   const stars = [];   // drawn last, so other marks can't cover them
   marks = points.map(({ t, muzzle, ear }) => {
     const p = { t, x: x(muzzle), y: y(ear) };
-    p.node = mark(slot(t), p.x, p.y, W < 600 ? 0.65 : 1);   // smaller on phones, where points crowd
+    p.faded = picks.length > 0 && pickOf(t) < 0;
+    p.node = mark(slot(t), p.x, p.y, W >= 600 ? 1 : picks.length && !p.faded ? 0.9 : 0.65);   // smaller on phones, where points crowd
+    p.node.classList.toggle('faded', p.faded);
     p.node.setAttribute('tabindex', 0);
     p.node.setAttribute('role', 'img');
     p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ${scoreText(t)}`);
     p.node.addEventListener('focus', () => showTip(p));
     p.node.addEventListener('blur', hideTip);
     s.append(p.node);
-    if (oneSided(t)) stars.push(svg('text', { x: p.x + 7, y: p.y - 1, class: 'star', 'aria-hidden': 'true' }, '*'));
+    if (oneSided(t)) stars.push(svg('text', { x: p.x + 7, y: p.y - 1, class: p.faded ? 'star faded' : 'star', 'aria-hidden': 'true' }, '*'));
     return p;
   });
-  s.append(...stars);
+  s.append(...stars, ...numberPicks(picks.length ? marks.filter(p => !p.faded) : [], W, H, m));
   const track = e => {
     const box = s.getBoundingClientRect();
     const dist = p => Math.hypot(p.x - (e.clientX - box.left), p.y - (e.clientY - box.top));
@@ -333,7 +391,8 @@ function renderGraph() {
 
 function showTip(p) {
   hideTip();
-  const same = marks.filter(o => Math.hypot(o.x - p.x, o.y - p.y) < 3);   // overlapping points
+  const same = marks.filter(o => Math.hypot(o.x - p.x, o.y - p.y) < 3)   // overlapping points
+    .sort((a, b) => a.faded - b.faded);
   same.forEach(o => o.node.classList.add('on'));
   const items = same.slice(0, 5).map(({ t }) => el('div', {},
     el('strong', {}, t.suppressor),
@@ -360,12 +419,15 @@ function setup() {
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
 
-  const menus = [...filters.querySelectorAll('.multi')];
-  for (const menu of menus) {
+  setupHighlight(byName);
+  for (const menu of filters.querySelectorAll('.multi')) {
     const { key } = menu.dataset;
     const values = [...new Set(tests.map(t => t[key]))].sort(byName);
     menu.querySelector('.options').append(...values.map(value =>
       el('label', {}, el('input', { type: 'checkbox', name: key, value }), value)));
+  }
+  const menus = [...document.querySelectorAll('.multi')];
+  for (const menu of menus) {
     menu.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || !menu.open) return;
       menu.open = false;

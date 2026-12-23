@@ -53,6 +53,11 @@
     <p class="hint">AHAAH columns are average hazard units (AHU) for each position. Lower means less hazard. A dash means there are no AHAAH results. How the AHUs were measured and calculated <a href="methodology.html#sources">depends on the source</a>.</p>
   </section>
   <section id="graph-view" aria-label="Graph" hidden>
+    <div id="highlighter">
+      <details class="multi" id="highlight"><summary><span>Highlight suppressors</span> <b>None</b></summary>
+        <div class="options" role="group" aria-label="Highlight suppressors"><input type="search" placeholder="Find a name" aria-label="Find a suppressor"></div></details>
+      <ul id="picks" aria-label="Highlighted suppressors"></ul>
+    </div>
     <ul id="legend" aria-label="Ammo"></ul>
     <div id="plot"><div id="tip" role="status" hidden></div></div>
     <p id="zoomed" class="hint" hidden><span id="outside"></span> <button type="button" id="reset-zoom">Reset zoom</button></p>

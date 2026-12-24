@@ -15,6 +15,7 @@ export const sourceOf = tester => SOURCES.find(([, names]) => names.test(tester)
 export function parseCsv(text) {
   const records = [];
   let record = [], field = '', quoted = false, line = 1, start = 1;
+  const inchHint = 'Inside double quotes, write an inch mark twice, like "AI-AX 20"" bolt action"';
   const endRecord = () => {
     record.push(field.trim());
     if (record.some(v => v !== '')) records.push({ line: start, values: record });
@@ -27,13 +28,16 @@ export function parseCsv(text) {
     if (quoted) {
       if (c !== '"') field += c;
       else if (text[i + 1] === '"') { field += '"'; i++; }
-      else quoted = false;
-    } else if (c === '"') quoted = true;
+      else {
+        quoted = false;
+        if (/^[^\S\n]*[^\s,]/.test(text.slice(i + 1, i + 50))) throw new Error(`Line ${start}: there is text after a closing double quote. ${inchHint}`);
+      }
+    } else if (c === '"' && field.trim() === '') { quoted = true; field = ''; }   // an inch mark later in a value is just text
     else if (c === ',') { record.push(field.trim()); field = ''; }
     else if (c === '\n') { endRecord(); start = line; }
     else field += c;
   }
-  if (quoted) throw new Error(`Line ${start}: a quoted value is never closed`);
+  if (quoted) throw new Error(`Line ${start}: a quoted value is never closed. ${inchHint}`);
   endRecord();
   return records;
 }
@@ -63,8 +67,9 @@ export function loadTests(text) {
     }
     const row = Object.fromEntries(COLUMNS.map((c, i) => [c, values[i]]));
     for (const c of ['suppressor', 'ammo', 'host', 'tester']) if (!row[c]) problems.push(`${c} is empty`);
-    if (!validDate(row.test_date)) problems.push('test_date must be a real date written YYYY-MM-DD');
-    if (!validUrl(row.test_url)) problems.push('test_url must be a full http(s) link');
+    if (/[“”″]/.test(values.join())) problems.push('use a straight " for inches, not a curly one');
+    if (!validDate(row.test_date)) problems.push('test_date must be a real date written YYYY-MM-DD, like 2026-08-14');
+    if (!validUrl(row.test_url)) problems.push('test_url must be a full link starting with https://');
 
     for (const position of ['ear', 'muzzle']) {
       const names = [`${position}_unwarned`, `${position}_warned`];

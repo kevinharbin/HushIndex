@@ -83,6 +83,7 @@ details { margin-top: 24px; }
 summary { cursor: pointer; }
 summary sup { font-size: 11px; line-height: 0; }
 pre { overflow-x: auto; padding: 12px 14px; background: var(--surface); border: 1px solid var(--grid); border-radius: 6px; font-size: 13px; }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-2); font-size: 13px; }
 
 /* Filters that take several choices */

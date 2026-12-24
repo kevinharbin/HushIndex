@@ -10,19 +10,19 @@ First post your data publicly, so anyone can check it: [how you can help](https:
 
 | Column | What goes in it |
 |---|---|
-| `suppressor` | Make and model, as the maker writes it. Nicknames that search should also find, like YHM, go in `search.js` |
+| `suppressor` | Make and model, as the maker writes it, or `Bare muzzle`. Nicknames that search should also find, like YHM, go in `search.js` |
 | `ammo` | Caliber, spelled the same way as existing rows. Add `SUB` for subsonic loads, e.g. `.300 BLK SUB`. New ammo shows as "Other" on the graph until it is added to `AMMO` in `app.js` |
 | `load` | Exact load, e.g. `LC M193 55gr`. Leave blank if unknown. The table shows it under the ammo |
 | `host` | The gun it was tested on, spelled the same way as existing rows, with barrel length in inches, e.g. `AI-AX 20" bolt action` |
 | `test_date` | Date of the audio test, `YYYY-MM-DD` |
-| `tester` | Name of the tester, spelled the same way as existing rows. A new tester also needs [adding as a source](#sources) |
+| `tester` | Name of the tester, spelled the same way as existing rows. For a new tester, say in the pull request how to credit you and how you got the AHAAH results |
 | `test_url` | Public link to the test and its data |
 | `ear_unwarned`, `ear_warned` | Average AHAAH results at the ear |
 | `muzzle_unwarned`, `muzzle_warned` | Average AHAAH results at the muzzle |
 
 Run the audio through AHAAH and average the shots for each position yourself; the file takes the finished numbers. If a position has no AHAAH results yet, leave both of its values blank; the test is listed without that score. If only one position has results, the graph uses that score for both and marks the test with an asterisk. Put a value in double quotes if it contains a comma or an inch mark, and write the inch mark twice: `"AI-AX 20"" bolt action"`. Spreadsheet programs do this for you. Other conditions belong in the linked test.
 
-Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically.
+Don't add scores. They are always calculated. Every pull request is checked for mistakes automatically. A new tester's name shows a reminder to add it as a source, but doesn't fail the check.
 
 ## Sources
 
@@ -33,7 +33,7 @@ Tests can come from any source. The scores are calculated the same way for all o
 | Silencer Summit | ShushIndex, from TBAC's recordings | [methodology-silencer-summit.html](https://kevinharbin.github.io/ShushIndex/methodology-silencer-summit.html) |
 | OpenPew | OpenPew | [OpenPew's post](https://x.com/op_industries_/status/2040845190714249523) |
 
-To add a source:
+Adding a source is the site owner's job, before merging the first tests from a new tester:
 
 1. Check that its terms allow the data to be used, and what credit it asks for.
 2. Add its tests to `data/tests.csv`, with its name in `tester`, and add that name to `SOURCES` in `data.js`. The page shows a note when the tests in view come from more than one source.
@@ -58,11 +58,11 @@ TBAC doesn't publish AHAAH results. ShushIndex calculates them from TBAC's recor
 | `.300BO-16BA` | .300 BLK SUB | 16" .300 BLK bolt action | Ammo Inc Stelth 220gr subsonic | 2025, 2026 |
 | `.300WM-BA` | .300 Win Mag | Savage 110 26" bolt action | Federal 150gr Soft Point | 2025, 2026 |
 | `.308-20BA` | .308 Win | AI-AX 20" bolt action | M118LR | 2024, 2025, 2026 |
-| `9mm-PS` | 9mm | Canik METE SFX pistol | Ammo Inc Stelth 165gr | 2024, 2025, 2026 |
+| `9mm-PS` | 9mm SUB | Canik METE SFX pistol | Ammo Inc Stelth 165gr | 2024, 2025, 2026 |
 
 Three 2024 Allen Engineering tests (AEM5 30K, AEM5-30 and M24) have the host `Allen Engineering 20" bolt action`. TBAC lists no length or weight for them, which its host notes say means they were shot on Allen Engineering's own gun of the same type and barrel length.
 
-Names follow TBAC's spelling, except where the same maker or model was spelled more than one way and has been corrected here.
+Names follow the maker's own spelling where it could be confirmed, and TBAC's otherwise. Where TBAC used one name for two versions of a suppressor, its listed weight and the maker's specs show which one it was: the 2025 FPM Dirty Dachshund tests are the stainless one (`SS`), and the 2026 W.T.F. Jackalope on 5.56 NATO is the titanium .224.
 
 ## Decisions
 
@@ -71,7 +71,7 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 - Each test is its own row. Repeat tests of the same suppressor are never merged or averaged.
 - Silencer Summit rows come only from TBAC's consolidated list.
 - Subsonic loads count as a separate ammo (`SUB`), and different guns count as separate hosts.
-- Makers "OSS" and "RD" are left as TBAC lists them for now.
+- "OSS" is kept for tests listed under that name. The company is now Huxwrx.
 
 **AHAAH results**
 
@@ -83,7 +83,7 @@ Names follow TBAC's spelling, except where the same maker or model was spelled m
 
 - Scores use the warned result and the 500 limit.
 - Scores are calculated when the page loads and never stored in the data.
-- There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a heavy, slow load, so a more common 9mm load would probably score lower.
+- There is no correction for host or ammo. A score describes the combination tested, so use caution when extrapolating to other guns, ammo or places. The 9mm tests in particular use a subsonic load, so a more common 9mm load would probably score lower.
 
 The reasons and the checks behind these are in [methodology.html](https://kevinharbin.github.io/ShushIndex/methodology.html) and the method page for each source.
 

@@ -2,4 +2,5 @@
 
 - [ ] The data is public, and others are allowed to use it
 - [ ] The same link is in `test_url`
-- [ ] New tester: added as a source (see "Sources" in the README)
+
+**New tester?** Say how you want to be credited, and how you got your AHAAH results:

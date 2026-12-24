@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShushIndex</title>
-<meta name="description" content="Suppressor hazard scores calculated from AHAAH results at the ear and muzzle.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Search, sort and graph suppressor sound tests, each scored from 0 to 100 at the shooter’s ear and at the muzzle.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShushIndex">
+<meta property="og:title" content="ShushIndex: suppressor sound tests, scored the same way">
+<meta property="og:description" content="Search, sort and graph suppressor sound tests, each scored from 0 to 100 at the shooter’s ear and at the muzzle.">
+<meta property="og:url" content="https://kevinharbin.github.io/ShushIndex/">
+<meta property="og:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +29,7 @@
   <div id="errors" class="note" role="alert" hidden></div>
 
   <form id="filters" aria-label="Filters">
-    <label>Search <input type="search" name="q" placeholder="Name, load, host"></label>
+    <label>Search <input type="search" name="q" placeholder="Name, ammo, host"></label>
     <button type="button" id="more-filters" class="phone" aria-expanded="false">Filters</button>
     <details class="multi" data-key="ammo"><summary><span>Ammo</span> <b>All</b></summary><div class="options" role="group" aria-label="Ammo"></div></details>
     <details class="multi" data-key="host"><summary><span>Host</span> <b>All</b></summary><div class="options" role="group" aria-label="Host"></div></details>
@@ -37,6 +48,7 @@
     </div>
     <p id="count" aria-live="polite"></p>
     <button type="button" id="copy-link" hidden title="Copy a link to this view, with its filters and sorting">Copy link</button>
+    <button type="button" id="reset-view" hidden title="Clear the filters, sorting, zoom and highlights">Reset view</button>
     <div id="sorter" class="phone">
       <label for="sort-key">Sort by</label>
       <select id="sort-key"></select>
@@ -60,6 +72,7 @@
     </div>
     <ul id="legend" aria-label="Ammo"></ul>
     <div id="plot"><div id="tip" role="status" hidden></div></div>
+    <p class="hint">Click or tap a point to keep its details open, with a link to the test.</p>
     <p id="zoomed" class="hint" hidden><span id="outside"></span> <button type="button" id="reset-zoom">Reset zoom</button></p>
     <p id="star-note" class="hint" hidden>* Tested at only one position, ear or muzzle. The graph uses that score for both.</p>
     <p id="unplotted" class="hint"></p>

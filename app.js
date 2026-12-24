@@ -1,5 +1,6 @@
 import { loadTests, sourceOf } from './data.js';
 import { score } from './formula.js';
+import { searchable, searchFor } from './search.js';
 
 const $ = id => document.getElementById(id);
 const filters = $('filters');
@@ -24,6 +25,7 @@ let axisMax = 100;
 let zoom = { muzzle: null, ear: null };   // [lowest, highest] score on that graph axis, or null for all of it
 let picks = [];   // suppressors highlighted on the graph, numbered in the order they were picked
 let marks = [];
+let pinned = null;   // the graph point whose details were clicked open, so its links can be used
 
 function el(tag, props = {}, ...children) {
   const e = Object.assign(document.createElement(tag), props);
@@ -58,7 +60,8 @@ function viewUrl() {
 }
 let saving;
 function saveView() {
-  $('copy-link').hidden = !new URL(viewUrl()).search;   // nothing to share until something is filtered, sorted, zoomed or highlighted
+  // nothing to share or reset until something is filtered, sorted, zoomed or highlighted
+  $('copy-link').hidden = $('reset-view').hidden = !new URL(viewUrl()).search;
   // short wait, because browsers limit how often the address can change
   clearTimeout(saving);
   saving = setTimeout(() => history.replaceState(null, '', viewUrl()), 250);
@@ -86,10 +89,10 @@ function applyFilters() {
   const data = new FormData(filters);
   const f = Object.fromEntries(data);
   const picked = Object.fromEntries(MULTI.map(k => [k, data.getAll(k)]));
-  const q = f.q.trim().toLowerCase().replace(/[“”″]/g, '"');   // phones type curly quotes
+  const found = searchFor(f.q);
   const atLeast = (value, min) => min === '' || (value !== null && value >= Number(min));
   shown = tests.filter(t =>
-    (!q || `${t.suppressor} ${t.load} ${t.host} ${t.tester}`.toLowerCase().includes(q)) &&
+    found(t.words) &&
     MULTI.every(k => !picked[k].length || picked[k].includes(t[k])) &&
     (!f.from || t.test_date >= f.from) &&
     (!f.to || t.test_date <= f.to) &&
@@ -100,7 +103,9 @@ function applyFilters() {
   }
   const active = ['ammo', 'host', 'tester', 'from', 'to', 'ear', 'muzzle'].filter(k => f[k]).length;
   $('more-filters').textContent = active ? `Filters (${active})` : 'Filters';
-  $('count').textContent = `${shown.length} of ${tests.length} tests, ${shown.filter(scored).length} with scores`;
+  const withScores = shown.filter(scored).length;
+  $('count').textContent = (shown.length < tests.length ? `${shown.length} of ${tests.length} tests` : `${tests.length} tests`)
+    + (withScores < shown.length ? `, ${withScores} with scores` : '');
   const sources = [...new Set(shown.filter(scored).map(t => sourceOf(t.tester) ?? t.tester))];
   $('mixed').hidden = sources.length < 2;
   $('mixed-names').textContent = sources.join(', ');
@@ -118,9 +123,11 @@ function render() {
   graph ? renderGraph() : renderTable();
 }
 
+const testLink = t => el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester);
+
 function cell(t, k, type) {
   if (k === 'ammo') return el('td', { className: 'wrap ammo' }, t.ammo, t.load && el('span', { className: 'load' }, t.load));
-  if (k === 'tester') return el('td', { className: 'wrap' }, el('a', { href: t.test_url, target: '_blank', rel: 'noopener noreferrer' }, t.tester));
+  if (k === 'tester') return el('td', { className: 'wrap tester' }, testLink(t));
   if (type === 'score') return el('td', { className: 'num score' }, fmt(t[k]));
   if (type === 'ahu') return el('td', { className: 'num' }, t[k] === null ? '–' : t[k].toFixed(2));
   return el('td', { className: WRAP.includes(k) ? `wrap ${k}` : '' }, t[k] || '–');
@@ -270,11 +277,12 @@ function setupHighlight(byName) {
   const names = new Map(tests.filter(scored).map(t => [sameName(t.suppressor), t.suppressor]));
   const labels = [...names.values()].sort(byName).map(value =>
     el('label', {}, el('input', { type: 'checkbox', value }), value));
+  const words = labels.map(label => searchable(label.textContent));
   const none = el('p', { className: 'hint', hidden: true }, 'No suppressors match.');
   menu.querySelector('.options').append(...labels, none);
   find.oninput = () => {
-    const words = sameName(find.value).split(/\s+/);
-    for (const label of labels) label.hidden = !words.every(w => sameName(label.textContent).includes(w));
+    const found = searchFor(find.value);
+    labels.forEach((label, i) => { label.hidden = !found(words[i]); });
     none.hidden = labels.some(label => !label.hidden);
   };
   menu.onchange = e => { if (e.target.type === 'checkbox') pick(e.target.value, e.target.checked); };
@@ -338,7 +346,7 @@ function renderGraph() {
   if (picks.length) points.sort((a, b) => (pickOf(a.t) >= 0) - (pickOf(b.t) >= 0));   // highlighted ones drawn on top
   $('star-note').hidden = !points.some(p => oneSided(p.t));
 
-  hideTip();
+  unpin();
   $('plot').querySelector('svg')?.remove();
   const W = $('plot').clientWidth, H = Math.max(340, Math.min(560, W * 0.6));
   const m = { l: 78, r: 20, t: 20, b: 76 };   // the left and bottom have room for the zoom grips
@@ -367,29 +375,51 @@ function renderGraph() {
     p.node = mark(slot(t), p.x, p.y, W >= 600 ? 1 : picks.length && !p.faded ? 0.9 : 0.65);   // smaller on phones, where points crowd
     p.node.classList.toggle('faded', p.faded);
     p.node.setAttribute('tabindex', 0);
-    p.node.setAttribute('role', 'img');
+    p.node.setAttribute('role', 'button');
     p.node.setAttribute('aria-label', `${t.suppressor}, ${t.ammo}, ${scoreText(t)}`);
-    p.node.addEventListener('focus', () => showTip(p));
+    p.node.addEventListener('focus', () => { if (pinned !== p) { unpin(); showTip(p); } });
     p.node.addEventListener('blur', hideTip);
+    p.node.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      pin(p);
+      $('tip').querySelector('a').focus();
+    });
     s.append(p.node);
     if (oneSided(t)) stars.push(svg('text', { x: p.x + 7, y: p.y - 1, class: p.faded ? 'star faded' : 'star', 'aria-hidden': 'true' }, '*'));
     return p;
   });
   s.append(...stars, ...numberPicks(picks.length ? marks.filter(p => !p.faded) : [], W, H, m));
-  const track = e => {
+  const nearest = e => {
     const box = s.getBoundingClientRect();
     const dist = p => Math.hypot(p.x - (e.clientX - box.left), p.y - (e.clientY - box.top));
     const near = marks.reduce((a, b) => (a && dist(a) <= dist(b) ? a : b), null);
-    near && dist(near) < 24 ? showTip(near) : hideTip();
+    return near && dist(near) < 24 ? near : null;
   };
+  const track = e => { const near = nearest(e); near ? showTip(near) : hideTip(); };
   s.addEventListener('pointermove', track);
   s.addEventListener('pointerdown', track);
   s.addEventListener('pointerleave', hideTip);
+  s.addEventListener('click', e => { const near = nearest(e); if (near) pin(near); });
   $('plot').prepend(s);
   placeGrips(W, H, m);
 }
 
+// Hovering shows a point's details. Clicking keeps them open until the next click elsewhere.
+function pin(p) {
+  unpin();
+  showTip(p);
+  pinned = p;
+  $('tip').classList.add('pinned');
+}
+function unpin() {
+  pinned = null;
+  $('tip').classList.remove('pinned');
+  hideTip();
+}
+
 function showTip(p) {
+  if (pinned) return;
   hideTip();
   const same = marks.filter(o => Math.hypot(o.x - p.x, o.y - p.y) < 3)   // overlapping points
     .sort((a, b) => a.faded - b.faded);
@@ -397,7 +427,7 @@ function showTip(p) {
   const items = same.slice(0, 5).map(({ t }) => el('div', {},
     el('strong', {}, t.suppressor),
     el('span', {}, scoreText(t)),
-    el('span', {}, [t.ammo, t.load, t.host].filter(Boolean).join(', ')), el('span', {}, `${t.tester}, ${t.test_date}`)));
+    el('span', {}, [t.ammo, t.load, t.host].filter(Boolean).join(', ')), el('span', {}, testLink(t), `, ${t.test_date}`)));
   if (same.length > 5) items.push(el('div', {}, `and ${same.length - 5} more here`));
   const tip = $('tip');
   tip.replaceChildren(...items);
@@ -408,16 +438,19 @@ function showTip(p) {
   tip.style.top = `${Math.max(4, Math.min(p.y - tip.offsetHeight / 2, $('plot').clientHeight - tip.offsetHeight - 4))}px`;
 }
 function hideTip() {
+  if (pinned) return;
   $('tip').hidden = true;
   marks.forEach(o => o.node.classList.remove('on'));
 }
 
 function setup() {
+  for (const t of tests) t.words = searchable(t.suppressor, t.ammo, t.load, t.host);
   const byName = (a, b) => a.localeCompare(b, undefined, { numeric: true });
   // Based on all tests, not the filtered ones, so filtering never moves a point.
   const best = Math.max(0, ...tests.flatMap(t => [t.ear_score ?? 0, t.muzzle_score ?? 0]));
   axisMax = best ? Math.min(100, Math.floor(best / 10) * 10 + 10) : 100;
   if (!tests.some(scored)) sort = { key: 'suppressor', dir: 1 };
+  const startSort = { ...sort };
 
   setupHighlight(byName);
   for (const menu of filters.querySelectorAll('.multi')) {
@@ -435,7 +468,7 @@ function setup() {
     });
   }
   // On phones an open menu pushes the page down, so closing it here would move what's being tapped.
-  const phone = matchMedia('(max-width: 720px)');
+  const phone = matchMedia('(max-width: 1000px)');
   const closeMenus = e => menus.forEach(menu => { if (!phone.matches && !menu.contains(e.target)) menu.open = false; });
   addEventListener('pointerdown', closeMenus);
   addEventListener('focusin', closeMenus);
@@ -468,6 +501,14 @@ function setup() {
       prompt('Copy this link:', viewUrl());
     }
   };
+  $('reset-view').onclick = () => {
+    sort = { ...startSort };
+    zoom = { muzzle: null, ear: null };
+    picks = [];
+    for (const box of $('highlight').querySelectorAll('[type=checkbox]')) box.checked = false;
+    filters.reset();   // redraws
+    $(location.hash === '#graph' ? 'show-graph' : 'show-table').focus();   // this button is about to be hidden
+  };
   $('more-filters').onclick = () => {
     const open = filters.classList.toggle('open');
     $('more-filters').setAttribute('aria-expanded', open);
@@ -479,6 +520,13 @@ function setup() {
   filters.addEventListener('submit', e => e.preventDefault());
   $('show-table').onclick = () => { location.hash = 'table'; };
   $('show-graph').onclick = () => { location.hash = 'graph'; };
+  addEventListener('pointerdown', e => { if (pinned && !$('tip').contains(e.target)) unpin(); }, true);
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !pinned) return;
+    const { node } = pinned;
+    unpin();
+    node.focus();
+  });
   addEventListener('hashchange', render);
   addEventListener('resize', () => { if (location.hash === '#graph') renderGraph(); });
   applyFilters();

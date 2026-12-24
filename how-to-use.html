@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to use - ShushIndex</title>
 <meta name="description" content="How to read ShushIndex scores and test conditions, and what affects a result.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShushIndex">
+<meta property="og:title" content="How to use - ShushIndex">
+<meta property="og:description" content="How to read ShushIndex scores and test conditions, and what affects a result.">
+<meta property="og:url" content="https://kevinharbin.github.io/ShushIndex/how-to-use.html">
+<meta property="og:image" content="https://kevinharbin.github.io/ShushIndex/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShushIndex, with a graph of ear scores against muzzle scores">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="prose">
@@ -15,7 +26,18 @@
   <p>A score describes one combination: that suppressor, gun, ammo and place. A higher score means less modeled hazard, whichever tests you put side by side. Use caution when extrapolating from a test to anything it didn’t cover, including your own setup.</p>
 </header>
 <main>
-  <h2>Read a score</h2>
+  <nav aria-label="On this page">
+    <ul class="toc">
+      <li><a href="#score">Read a score</a></li>
+      <li><a href="#conditions">Read the test conditions</a></li>
+      <li><a href="#compare">Compare tests</a></li>
+      <li><a href="#difference">How big a difference matters</a></li>
+      <li><a href="#cant-tell">What the scores can’t tell you</a></li>
+      <li><a href="#special">Special cases</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="score">Read a score</h2>
   <p>Most tests have two scores from 0 to 100. Higher means less hearing hazard, as modeled by the U.S. Army’s <a href="https://arl.devcom.army.mil/resources/ahaah/">AHAAH</a> (Auditory Hazard Assessment Algorithm for Humans).</p>
   <ul>
     <li><strong>Ear</strong> is measured where the shooter’s ear would be.</li>
@@ -23,7 +45,7 @@
   </ul>
   <p>Seven points is about half the hazard, or double it, anywhere on the scale. A 40 isn’t half the hazard of a 20: it is about one seventh.</p>
 
-  <h2>Read the test conditions</h2>
+  <h2 id="conditions">Read the test conditions</h2>
   <p>Before relying on any result, here or from any other source, find out how the test was done. The tester’s name in each row links to the original test. Look for:</p>
   <ul>
     <li><strong>Where it was shot.</strong> Indoors or outdoors, what the ground was, and how close the walls and roof were. Echoes add sound.</li>
@@ -45,7 +67,7 @@
   </ul>
   <p>The <a href="methodology-silencer-summit.html">Silencer Summit method</a> shows where the cut is made and what it changes.</p>
 
-  <h2>Compare tests</h2>
+  <h2 id="compare">Compare tests</h2>
   <p>You can compare any two scores on this site. What takes care is deciding what caused the difference. The more things that changed between two tests, the less the gap tells you about the suppressor alone.</p>
   <div class="scroll">
     <table class="plain rules">
@@ -65,9 +87,9 @@
     <li>Check that the ammo and load are the same for every test left. Choose one <strong>Ammo</strong> if they aren’t.</li>
     <li>Choose tests from one tester. The 2024, 2025 and 2026 Silencer Summits are listed separately but were all run by TBAC, so you can select all three.</li>
     <li>Sort by ear or muzzle score, or switch to the graph to see both. Up and to the right means less modeled hazard. If the results bunch together, drag the round grips beside either axis to zoom in.</li>
-    <li>To find particular suppressors on the graph, pick them under <strong>Highlight suppressors</strong>. Each gets a number, and the rest fade to gray.</li>
+    <li>To find particular suppressors on the graph, pick them under <strong>Highlight suppressors</strong>. Each gets a number, and the rest fade to gray. Click or tap any point to keep its details open, with a link to the test.</li>
   </ol>
-  <p>To share what you see, use <strong>Copy link</strong> above the table or graph. It appears once you filter, sort, zoom or highlight. The link opens with the same filters, sorting, zoom, highlights, and table or graph.</p>
+  <p>To share what you see, use <strong>Copy link</strong> above the table or graph. It appears once you filter, sort, zoom or highlight, along with <strong>Reset view</strong>, which clears all of those. The link opens with the same filters, sorting, zoom, highlights, and table or graph.</p>
 
   <h3 id="other-scores">Scores that were measured or calculated differently</h3>
   <p>Don’t assume a ShushIndex score means the same as a score from anywhere else, even if both run from 0 to 100 or both start from AHAAH. A 50 here and a 50 somewhere else can describe very different amounts of hazard. These can all differ:</p>
@@ -100,7 +122,7 @@
 
   <p>The gun alone can matter even more. 12 suppressors were tested with the same subsonic .300 BLK load in both an AR and a bolt action, and the ear score is typically about 45 points higher on the bolt gun.</p>
 
-  <h2>How big a difference matters</h2>
+  <h2 id="difference">How big a difference matters</h2>
   <p>A gap of less than about 5 points could easily be normal variation in the test. Be careful with anything under 10. The numbers below come from the Silencer Summit tests.</p>
   <ul>
     <li><strong>Repeat tests move.</strong> 11 pairs of tests share the same suppressor name, gun and load. They typically differ by about 2 points at the ear and 2 at the muzzle, and by as much as 14 for a very quiet .22 LR suppressor.</li>
@@ -108,7 +130,7 @@
     <li><strong>Usually one sample.</strong> Most tests are one suppressor on one day. Another one off the same production line could score differently.</li>
   </ul>
 
-  <h2>What the scores can’t tell you</h2>
+  <h2 id="cant-tell">What the scores can’t tell you</h2>
   <ul>
     <li><strong>Whether it’s safe.</strong> Wear hearing protection whatever the score. AHAAH is a model, and the scores don’t account for your hearing, how many shots you fire or how often you shoot.</li>
     <li><strong>What you’ll get on your gun.</strong> Barrel length, gas setting, buffer, mount and ammo can all change the result, and even the order suppressors rank in.</li>
@@ -117,7 +139,7 @@
     <li><strong>Which suppressor is better.</strong> Scores only cover sound, under the conditions tested. Size, weight, durability, gas in the face, recoil, flash, point-of-impact shift and price aren’t covered.</li>
   </ul>
 
-  <h2>Special cases</h2>
+  <h2 id="special">Special cases</h2>
   <ul>
     <li><strong>9mm:</strong> the Silencer Summit tests use a heavy, slow 165gr load. More common 9mm loads would probably score lower.</li>
     <li><strong>Bare muzzle tests</strong> have no suppressor. Use the one with the same host and ammo to see how much a suppressor changes the score.</li>

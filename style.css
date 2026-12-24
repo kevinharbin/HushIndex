@@ -36,12 +36,9 @@ button { cursor: pointer; }
 .switch [aria-pressed=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--grid); border-radius: 6px; }
 table { width: 100%; font-size: 14px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: 8px 8px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+th, td { padding: 8px 7px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--grid); }
 tbody tr:last-child td { border-bottom: 0; }
-td.wrap { white-space: normal; line-height: 1.3; min-width: 115px; }
-td.suppressor { min-width: 205px; }
-td.host { min-width: 142px; }
-td.ammo { min-width: 236px; }
+td.wrap { white-space: normal; line-height: 1.3; }
 .load { display: block; color: var(--ink-2); }
 th { padding: 0; vertical-align: bottom; white-space: normal; }
 th button { width: 100%; height: auto; padding: 8px 8px; border: 0; background: none; font-size: 13px; font-weight: 600; line-height: 1.3; text-align: inherit; color: var(--ink-2); }
@@ -79,6 +76,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .mark.on { stroke: var(--ink); }
 .c0 { fill: var(--s1); } .c1 { fill: var(--s2); } .c2 { fill: var(--s3); } .c3 { fill: var(--s4); } .c4 { fill: var(--s5); } .c5 { fill: var(--s6); } .c6 { fill: var(--other); }
 #tip { position: absolute; z-index: 1; width: max-content; max-width: 300px; padding: 8px 12px; pointer-events: none; font-size: 13px; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+#tip.pinned { pointer-events: auto; border-color: var(--ink-2); }
 #tip div + div { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); }
 #tip span { display: block; color: var(--ink-2); }
 details { margin-top: 24px; }
@@ -99,7 +97,7 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
 .multi label:hover { background: var(--grid); }
 .multi input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--s1); }
 
-/* Phones: each test becomes a card, with the scores at the top right. */
+/* Phones and small tablets: each test becomes a card, with the scores at the top right. */
 #mixed { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
 .zoom { position: absolute; }
 .zoom.ear { width: 24px; }
@@ -122,7 +120,23 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
 #zoomed { display: flex; align-items: center; gap: 12px; }
 #reset-zoom { flex: none; }
 .phone { display: none; }
-@media (max-width: 720px) {
+@media (min-width: 1001px) {   /* the headings stay in view while the tests scroll */
+  html { scroll-padding-top: 60px; }
+  #table-view .scroll { overflow: visible; }
+  #table-view th { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 0; box-shadow: inset 0 -1px var(--axis); }
+  #table-view th:first-child { border-top-left-radius: 6px; }
+  #table-view th:last-child { border-top-right-radius: 6px; }
+}
+@media (min-width: 1001px) {
+  td.tester { min-width: 108px; }
+  td.ammo { min-width: 118px; }
+}
+@media (min-width: 1260px) {   /* room for two-line rows */
+  td.suppressor { min-width: 203px; }
+  td.host { min-width: 140px; }
+  td.ammo { min-width: 234px; }
+}
+@media (max-width: 1000px) {
   body { padding: 16px 12px 32px; }
   header p { margin-bottom: 14px; }
   input, select, button { font-size: 16px; }   /* smaller text makes iPhones zoom in */
@@ -167,7 +181,11 @@ footer { margin-top: 28px; padding-top: 14px; max-width: 80ch; color: var(--ink-
   td.blank:not(.score) { display: none; }
   .load { display: inline; }
   .load::before, td[data-key=host]::before, td[data-key=test_date]::before, td[data-key=tester]::before { content: " · "; }
-  td[data-key$=warned]::before { content: " · " attr(data-label) " "; }
+  /* the AHU numbers get a line for each position */
+  td[data-key=ear_unwarned]::before { content: "\a Ear AHU: "; white-space: pre; }
+  td[data-key=muzzle_unwarned]::before { content: "\a Muzzle AHU: "; white-space: pre; }
+  td[data-key$=_unwarned]::after { content: " unwarned, "; }
+  td[data-key$=_warned]::after { content: " warned"; }
 }
 
 /* Methodology page */
@@ -192,7 +210,7 @@ figcaption { color: var(--ink-2); font-size: 13px; }
 .plain caption { padding: 10px 8px; text-align: left; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--grid); }
 .plain th { padding: 8px; font-size: 13px; color: var(--ink-2); }
 .plain tr:last-child td { border-bottom: 0; }
-@media (max-width: 720px) {
+@media (max-width: 1000px) {
   .plain thead { display: table-header-group; }
   .plain { display: table; }
   .plain tbody { display: table-row-group; }
@@ -202,3 +220,5 @@ figcaption { color: var(--ink-2); font-size: 13px; }
   .plain tbody td { display: table-cell; padding: 8px; border-bottom: 1px solid var(--grid); color: var(--ink); }
 }
 footer ul { margin: 4px 0; padding-left: 20px; }
+.toc { margin: 0 0 8px; padding-left: 20px; }
+.prose .toc li + li { margin-top: 2px; }
